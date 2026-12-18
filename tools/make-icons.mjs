@@ -1,37 +1,41 @@
-// Builds favicon.svg (glyphs as paths), favicon-32.png and apple-touch-icon.png.
+// Builds the icons from the restaurant's own logo (src/data/brand.json, see make-brand.py):
+//   favicon.svg + favicon-32.png: the logo's opening "alT" in white on an olive disc, strokes
+//     slightly thickened so the handwriting survives at tab size;
+//   apple-touch-icon.png (180): the whole "alTorchio" on an olive square (the phone rounds it).
 // The Open Graph cards are made by make-og.mjs.
 // Usage: node tools/make-icons.mjs
-import * as fontkit from 'fontkit';
 import { createRequire } from 'node:module';
-const { chromium } = createRequire(import.meta.url)('playwright');
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+const { chromium } = createRequire(import.meta.url)('playwright');
 
 const root = resolve(import.meta.dirname, '..');
-const font = fontkit.openSync(resolve(root, 'node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff'));
-const run = font.layout('at');
-let x = 0; const parts = [];
-for (let i = 0; i < run.glyphs.length; i++) {
-  const g = run.glyphs[i];
-  parts.push(g.path.translate(x, 0).toSVG());
-  x += run.positions[i].xAdvance;
+const brand = JSON.parse(readFileSync(resolve(root, 'src/data/brand.json'), 'utf8'));
+const OLIVE = brand.colors.olive;
+const r = (n) => +n.toFixed(3);
+
+// scale and centre logo shapes (bbox in the logo's own units) into a 64×64 box
+function fit(paths, [x, y, w, h], pad, stroke = 0) {
+  const s = (64 - 2 * pad) / Math.max(w, h);
+  const tx = 32 - (x + w / 2) * s, ty = 32 - (y + h / 2) * s;
+  const st = stroke ? ` stroke="#fff" stroke-width="${stroke}" stroke-linejoin="round"` : '';
+  return `<g fill="#fff"${st} transform="translate(${r(tx)} ${r(ty)}) scale(${r(s)})">${paths.map((d) => `<path d="${d}"/>`).join('')}</g>`;
 }
-const upm = font.unitsPerEm, w = x, s = 30 / upm;       // glyph box → 64-unit icon
-const d = parts.join(' ');
-// glyphs are y-up: flip, scale and centre in a 64×64 circle
-const tx = 32 - (w * s) / 2, ty = 32 + (font.xHeight * s) / 2;
-const g = `<g transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${s.toFixed(5)} ${(-s).toFixed(5)})"><path d="${d}"/></g>`;
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#3b1f1a"/><circle cx="32" cy="32" r="24" fill="none" stroke="#f6efdc" stroke-width="1.6"/><g fill="#f6efdc">${g}</g></svg>`;
-writeFileSync(resolve(root, 'public/favicon.svg'), svg);
+
+// mark shapes: 0 i-dot, 1 "orchi", 2 the T, 3 "al", 4 accent
+const alT = fit([brand.mark[2], brand.mark[3]], [124.4, 292.5, 233, 138.5], 7, 4);
+const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="${OLIVE}"/>${alT}</svg>`;
+writeFileSync(resolve(root, 'public/favicon.svg'), favicon);
+
+const whole = fit(brand.mark, [124.4, 292.5, 345.7, 138.5], 5, 1.5);
+const touch = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="${OLIVE}"/>${whole}</svg>`;
 
 const browser = await chromium.launch();
 const page = await browser.newPage();
-for (const [size, file] of [[32, 'favicon-32.png'], [180, 'apple-touch-icon.png']]) {
+for (const [size, file, svg] of [[32, 'favicon-32.png', favicon], [180, 'apple-touch-icon.png', touch]]) {
   await page.setViewportSize({ width: size, height: size });
-  const bg = file.startsWith('apple') ? `<rect width="64" height="64" fill="#3b1f1a"/>` : '';
-  await page.setContent(`<html><body style="margin:0;background:transparent">${svg.replace('<circle cx="32" cy="32" r="31"', bg + '<circle cx="32" cy="32" r="31"').replace('viewBox="0 0 64 64"', `viewBox="0 0 64 64" width="${size}" height="${size}"`)}</body></html>`);
-  await page.screenshot({ path: resolve(root, 'public', file), omitBackground: !file.startsWith('apple') });
+  await page.setContent(`<html><body style="margin:0;background:transparent">${svg.replace('viewBox="0 0 64 64"', `viewBox="0 0 64 64" width="${size}" height="${size}" style="display:block"`)}</body></html>`);
+  await page.screenshot({ path: resolve(root, 'public', file), omitBackground: true });
 }
-
 await browser.close();
 console.log('icons done');
