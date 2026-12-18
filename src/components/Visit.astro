@@ -5,6 +5,7 @@ import hours from '../data/hours.json';
 import map from '../data/map.json';
 import { bookHref, hasWhatsapp, tel } from '../lib/contact';
 import Tbc from './Tbc.astro';
+import Logo from './Logo.astro';
 interface Props { lang: Lang; page?: PageKey }
 const { lang, page = 'home' } = Astro.props;
 const days = t(lang, 'days') as readonly string[];
@@ -85,7 +86,7 @@ const year = new Date().getFullYear();
     </ul>
   </div>
 
-  <div class="foot-mark" aria-hidden="true" translate="no"><span>Al Torchio</span></div>
+  <div class="foot-mark"><Logo variant="lockup" /></div>
   <div class="foot-base">
     <span>© {year} {site.name} · {t(lang, 'foot.vat')} {site.company.vat || '—'}<Tbc lang={lang} show={!site.company.confirmed} /></span>
     <span><a href={PAGES.privacy[lang]}>{t(lang, 'foot.privacy')}</a> · <a href={PAGES.cookie[lang]}>{t(lang, 'foot.cookie')}</a> · <a href={PAGES.credits[lang]}>{t(lang, 'foot.credits')}</a></span>

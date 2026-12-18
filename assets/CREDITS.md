@@ -55,8 +55,9 @@ photos (they would misrepresent the Lagorai, which is a different range).
 | `public/map/strigno.svg`, `src/data/map.json` | Street map of Strigno, rendered by `tools/make-map.py` | © OpenStreetMap contributors, via Overture Maps Foundation release 2026-12-16.0 | ODbL 1.0, attribution shown on the map |
 | `public/fonts/instrument-serif-*.woff2` | Display type | Instrument Serif, Rodrigo Fuenzalida & Jordan Egstad (Google Fonts / @fontsource) | SIL OFL 1.1 (`public/fonts/OFL-InstrumentSerif.txt`) |
 | `public/fonts/inter-*.woff2` | Text type | Inter, Rasmus Andersson (@fontsource) | SIL OFL 1.1 (`public/fonts/OFL-Inter.txt`) |
-| `public/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `public/og/og-*.jpg` | Icons and share cards, made by `tools/make-icons.mjs` from the fonts and hero poster | this project | — |
-| Loader press drawing (`src/components/Loader.astro`) | Line drawing of a screw press | drawn for this site | — |
+| `public/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Icons, made by `tools/make-icons.mjs` from the fonts (kept as they are at the owner's request) | this project | — |
+| `src/data/brand.json`, `public/brand/contour-*.webp` | Al Torchio's handwritten "alTorchio" logo, the motto "good food \| good mood", the olive `#998d66` and the contour-line corners, extracted as vectors from the cover of the official menu PDF by `tools/make-brand.py` | the restaurant's own branding, from its official QR-code menu PDF (received 18/12/2026) | the restaurant's own; used for its site only |
+| `public/og/og-*.jpg` | Share cards in the menu-cover look, made by `tools/make-og.mjs` from `brand.json` | this project, with the restaurant's logo | — |
 
 ## E. Stand-ins in the 16 slots that must become real photos
 

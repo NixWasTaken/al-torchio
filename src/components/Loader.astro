@@ -1,26 +1,12 @@
 ---
-// Intro: a quick line drawing of an old screw press (a "torchio"), then a curtain with a bowed
-// edge lifts away. Once per visit, skipped with reduced motion. Drawn for this site.
+// Intro: the menu cover. Olive, contour lines in the corners, the handwritten logo writing itself
+// in left to right; then a curtain with a bowed edge lifts away. Once per visit, skipped with
+// reduced motion.
+import Logo from './Logo.astro';
+import Contours from './Contours.astro';
 ---
 <div class="loader" aria-hidden="true">
   <svg class="loader-bg" preserveAspectRatio="none"><path /></svg>
-  <svg class="press" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <defs>
-      <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n" />
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" />
-      </filter>
-    </defs>
-    <g filter="url(#crayon)">
-      <path class="ln" pathLength="1" d="M26 178 C26 169 174 169 174 178 C174 187 26 187 26 178 Z M174 180 L188 184" />
-      <path class="ln" pathLength="1" d="M42 176 L42 44 M158 176 L158 44" />
-      <path class="ln" pathLength="1" d="M30 38 L170 38 L170 52 L30 52 Z" />
-      <path class="ln" pathLength="1" d="M54 112 C54 104 146 104 146 112 C146 120 54 120 54 112 M54 112 L54 170 C54 179 146 179 146 170 L146 112" />
-      <path class="ln" pathLength="1" d="M70 119 L70 176 M86 121 L86 178 M100 121 L100 178 M114 121 L114 178 M130 119 L130 176" />
-      <path class="ln" pathLength="1" d="M54 132 C54 140 146 140 146 132 M54 156 C54 164 146 164 146 156" />
-      <path class="ln" pathLength="1" d="M62 98 L138 98 L138 106 L62 106 Z M100 26 L100 98 M93 58 L107 63 L93 68 L107 73 L93 78 L107 83 L93 88 L107 93" />
-      <g class="lever"><path class="ln" pathLength="1" d="M60 26 L140 26 M60 22 L60 30 M140 22 L140 30" /></g>
-    </g>
-  </svg>
-  <p class="loader-name">Al Torchio</p>
+  <Contours eager />
+  <Logo variant="lockup" />
 </div>

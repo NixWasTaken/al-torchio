@@ -118,6 +118,8 @@ const pexels = [
     <table><thead><tr><th>{lang === 'de' ? 'Motiv' : lang === 'en' ? 'Subject' : 'Soggetto'}</th><th>{lang === 'de' ? 'Autor' : lang === 'en' ? 'Author' : 'Autore'}</th></tr></thead>
       <tbody>{pexels.map(([s, a, u]) => <tr><td><a href={u} target="_blank" rel="noopener">{s}</a></td><td>{a}</td></tr>)}</tbody></table>
     <p>Pexels License (pexels.com/license).</p>
+    <h2>{lang === 'it' ? 'Logo' : lang === 'en' ? 'Logo' : 'Logo'}</h2>
+    <p>{lang === 'it' ? 'Logo, motto e colori di Al Torchio, dal menu del ristorante.' : lang === 'en' ? 'Al Torchio’s logo, motto and colours, from the restaurant’s menu.' : 'Logo, Motto und Farben von Al Torchio, aus der Speisekarte des Restaurants.'}</p>
     <h2>{lang === 'it' ? 'Mappa' : lang === 'en' ? 'Map' : 'Karte'}</h2>
     <p>© OpenStreetMap contributors (openstreetmap.org/copyright), via Overture Maps Foundation. ODbL 1.0.</p>
     <h2>{lang === 'it' ? 'Caratteri' : lang === 'en' ? 'Typefaces' : 'Schriften'}</h2>

@@ -1,0 +1,10 @@
+---
+// A logo drawn from the page's brand sprite. "mark" = handwriting only; "lockup" = with the
+// tagline "good food | good mood". Colour follows currentColor.
+import brand from '../data/brand.json';
+interface Props { variant?: 'mark' | 'lockup'; class?: string }
+const { variant = 'mark', class: cls = '' } = Astro.props;
+---
+<svg class={`logo logo-${variant} ${cls}`} viewBox={variant === 'mark' ? brand.markViewBox : brand.lockupViewBox} fill="currentColor" aria-hidden="true" focusable="false">
+  <use href="#lm" />{variant === 'lockup' && <use href="#lt" />}
+</svg>

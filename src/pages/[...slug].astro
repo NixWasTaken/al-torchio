@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Visit from '../components/Visit.astro';
 import LegalBody from '../components/LegalBody.astro';
 import LangSwitch from '../components/LangSwitch.astro';
+import Logo from '../components/Logo.astro';
 import { LANGS, PAGES, t, type Lang } from '../i18n/ui';
 
 export function getStaticPaths() {
@@ -20,7 +21,7 @@ const title = titles[page][lang];
 ---
 <Base lang={lang} page={page} title={`${title} · Al Torchio`} description={`${title} · Ristorante Pizzeria Al Torchio, Strigno`}>
   <header class="legal-bar">
-    <a href={PAGES.home[lang]} translate="no" class="topbar-mark">Al Torchio</a>
+    <a href={PAGES.home[lang]} class="topbar-mark"><Logo /><span class="sr-only">Al Torchio</span></a>
     <LangSwitch lang={lang} page={page} />
   </header>
   <main id="main" class="legal" tabindex="-1">

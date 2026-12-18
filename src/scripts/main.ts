@@ -2,7 +2,7 @@ import { initLoader } from './loader';
 import { initHero } from './hero';
 import { initCurves, initReveal } from './reveal';
 import { initQuote } from './quote';
-import { initDrift, initFootMark, initLazyVideos, initStack, initStrip, initTouchShapes } from './sections';
+import { initDrift, initLazyVideos, initStack, initStrip, initTouchShapes } from './sections';
 import { initMenuFilter } from './menu';
 import { initMobileMenu, initTopbar } from './nav';
 import { initHours } from './hours';
@@ -10,4 +10,4 @@ import { initHours } from './hours';
 const safely = (fn: () => void) => { try { fn(); } catch (e) { console.error(e); } };
 
 [initLoader, initHero, initReveal, initCurves, initQuote, initTouchShapes, initLazyVideos, initStrip,
-  initMenuFilter, initStack, initDrift, initFootMark, initMobileMenu, initTopbar, initHours].forEach(safely);
+  initMenuFilter, initStack, initDrift, initMobileMenu, initTopbar, initHours].forEach(safely);

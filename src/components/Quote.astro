@@ -3,13 +3,15 @@ import { t, type Lang } from '../i18n/ui';
 import site from '../data/site.json';
 import Photo from './Photo.astro';
 import Tbc from './Tbc.astro';
+import Contours from './Contours.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const parts = t(lang, 'quote.parts') as readonly string[];
 const pillSizes = '(max-width: 860px) 90px, 260px';
 ---
-<section class="section intro theme-dark risen" id="citazione">
+<section class="section intro theme-dark risen has-contours" id="citazione">
   <svg class="curve-top" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 Q500 -100 1000 100 Z" /></svg>
+  <Contours />
   <p class="eyebrow intro-eyebrow">[ {site.address.streetShort} · {site.address.locality} ]</p>
   <div>
     <blockquote class="quote">

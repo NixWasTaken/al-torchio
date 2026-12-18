@@ -1,4 +1,4 @@
-// Intro: the press draws itself (CSS), then a curtain with a bowed lower edge lifts away.
+// Intro: the logo writes itself in (CSS), then a curtain with a bowed lower edge lifts away.
 // It never waits for more than ~2 s and never blocks clicks (pointer-events: none).
 export function initLoader() {
   const el = document.querySelector<HTMLElement>('.loader');
@@ -7,7 +7,7 @@ export function initLoader() {
   if (document.documentElement.classList.contains('no-intro')) { el.remove(); done(); return; }
   try { sessionStorage.setItem('torchio-intro', '1'); } catch { /* private mode */ }
 
-  const min = new Promise((r) => setTimeout(r, 1050));
+  const min = new Promise((r) => setTimeout(r, 1150));
   const fonts = (document as any).fonts?.ready ?? Promise.resolve();
   const max = new Promise((r) => setTimeout(r, 2000));
   Promise.all([min, Promise.race([fonts, max])]).then(() => lift(el, done));

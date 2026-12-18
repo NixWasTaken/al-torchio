@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { HTML_LANG, LANGS, LOCALE, PAGES, t, type Lang, type PageKey } from '../i18n/ui';
 import siteData from '../data/site.json';
+import BrandSprite from '../components/BrandSprite.astro';
 
 interface Props {
   lang: Lang;
@@ -31,7 +32,7 @@ const blockIndex = noindex || !siteData.indexing;
   <link rel="canonical" href={canonical} />
   {LANGS.map((l) => <link rel="alternate" hreflang={HTML_LANG[l]} href={href(l)} />)}
   <link rel="alternate" hreflang="x-default" href={href('it')} />
-  <meta name="theme-color" content="#3b1f1a" />
+  <meta name="theme-color" content="#322e20" />
   <meta name="color-scheme" content="light" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -57,13 +58,17 @@ const blockIndex = noindex || !siteData.indexing;
       d.classList.add('js');
       var seen = false;
       try { seen = sessionStorage.getItem('torchio-intro') === '1'; } catch (e) {}
-      if (!d.classList.contains('intro-page') || seen || matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('no-intro');
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!d.classList.contains('intro-page') || seen || still) d.classList.add('no-intro');
       else d.classList.add('intro-on');
+      // the hero's pinned height is set before the first paint, so nothing below it moves later
+      if (!still) d.classList.add('pin-on');
     })();
   </script>
   {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 </head>
 <body class={intro ? 'loading' : ''}>
+  <BrandSprite />
   <a class="skip" href="#main">{t(lang, 'skip')}</a>
   <slot />
   <script>

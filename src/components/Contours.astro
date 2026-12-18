@@ -1,0 +1,10 @@
+---
+// The contour-line corner motifs from the menu cover (public/brand/contour-*.webp, white lines).
+interface Props { eager?: boolean }
+const { eager = false } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+---
+<div class="contours" aria-hidden="true">
+  <img class="contour-l" src="/brand/contour-left.webp" width="468" height="974" alt="" loading={loading} decoding="async" />
+  <img class="contour-r" src="/brand/contour-right.webp" width="489" height="799" alt="" loading={loading} decoding="async" />
+</div>

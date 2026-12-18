@@ -1,0 +1,12 @@
+---
+// The restaurant's logo (handwritten "alTorchio") and tagline, extracted as vectors from the
+// official menu (tools/make-brand.py). Defined once per page; every logo on the page is a <use>.
+// Each shape has its own id so the hero can animate them one by one.
+import brand from '../data/brand.json';
+---
+<svg class="brand-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="lm">{brand.mark.map((d, i) => <path id={`lp${i}`} d={d} />)}</g>
+    <g id="lt">{brand.tagline.map((d, i) => <path id={`lp${i + brand.mark.length}`} d={d} />)}</g>
+  </defs>
+</svg>

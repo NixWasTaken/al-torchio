@@ -5,6 +5,8 @@ import { image } from '../lib/images';
 import { bookHref, tel } from '../lib/contact';
 import site from '../data/site.json';
 import LangSwitch from './LangSwitch.astro';
+import Logo from './Logo.astro';
+import brand from '../data/brand.json';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -20,6 +22,7 @@ const [la, lw, lj, pa, pw] = await Promise.all([
   getImage({ src: port, format: 'webp', width: 540, quality: 70 }),
 ]);
 const a = site.address;
+const pieces = brand.mark.length + brand.tagline.length;
 ---
 <div class="hero-pin">
   <header class="hero theme-dark" id="top">
@@ -40,7 +43,7 @@ const a = site.address;
     <div class="hero-shade"></div>
 
     <nav class="nav" aria-label={t(lang, 'nav.main')}>
-      <a href="#top" class="hide-sm-no">Al Torchio</a>
+      <a href="#top" class="nav-logo"><Logo /><span class="sr-only">Al Torchio</span></a>
       <ul class="hide-sm">
         <li><a href="#pizze">{t(lang, 'nav.pizze')}</a></li>
         <li><a href="#cucina">{t(lang, 'nav.cucina')}</a></li>
@@ -67,7 +70,9 @@ const a = site.address;
 
     <h1 class="wordmark">
       <span class="sr-only">Al Torchio · {t(lang, 'hero.tag').replace('<br>', ' ')}</span>
-      <span class="line" aria-hidden="true" translate="no">Al Torchio</span>
+      <svg class="logo logo-lockup" viewBox={brand.lockupViewBox} fill="currentColor" aria-hidden="true" focusable="false">
+        {Array.from({ length: pieces }, (_, i) => <use class="ch" href={`#lp${i}`} />)}
+      </svg>
     </h1>
 
     <div class="hero-foot">

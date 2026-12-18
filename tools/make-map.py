@@ -121,7 +121,7 @@ for cls in ['service', 'pedestrian', 'unclassified', 'living_street', 'residenti
     if roads[cls]:
         svg.append(f'<path d="{"".join(roads[cls])}" stroke="#f6efdc" stroke-opacity="{.42 if cls == "service" else .62}" stroke-width="{ROAD[cls]}"/>')
 if marconi:
-    svg.append(f'<path d="{"".join(marconi)}" stroke="#efd57c" stroke-width="5.4"/>')
+    svg.append(f'<path d="{"".join(marconi)}" stroke="#cdbf8c" stroke-width="5.4"/>')
 svg.append('</svg>')
 out = ROOT / 'public' / 'map' / 'strigno.svg'
 out.parent.mkdir(parents=True, exist_ok=True)

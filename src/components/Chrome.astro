@@ -5,6 +5,7 @@ import { t, type Lang, type PageKey } from '../i18n/ui';
 import { bookHref, tel } from '../lib/contact';
 import site from '../data/site.json';
 import LangSwitch from './LangSwitch.astro';
+import Logo from './Logo.astro';
 interface Props { lang: Lang; page?: PageKey }
 const { lang, page = 'home' } = Astro.props;
 const links = [
@@ -12,7 +13,7 @@ const links = [
 ] as const;
 ---
 <div class="topbar" inert aria-hidden="true">
-  <a href="#top" class="topbar-mark" translate="no">Al Torchio</a>
+  <a href="#top" class="topbar-mark"><Logo /><span class="sr-only">Al Torchio</span></a>
   <nav class="topbar-links" aria-label={t(lang, 'nav.main')}>
     {links.map(([h, k]) => <a href={h}>{t(lang, k)}</a>)}
   </nav>
@@ -25,7 +26,7 @@ const links = [
 
 <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label={t(lang, 'nav.menu')} hidden>
   <div class="mm-top">
-    <span translate="no">Al Torchio</span>
+    <Logo />
     <button type="button" class="mm-close">{t(lang, 'nav.close')}</button>
   </div>
   <nav class="mm-links" aria-label={t(lang, 'nav.main')}>

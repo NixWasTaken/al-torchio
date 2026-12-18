@@ -4,13 +4,15 @@ import asporto from '../data/asporto.json';
 import site from '../data/site.json';
 import { bookHref, hasWhatsapp, tel } from '../lib/contact';
 import Tbc from './Tbc.astro';
+import Contours from './Contours.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const href = (a: string) => (a === 'call' ? tel : a === 'whatsapp' ? bookHref(lang) : site.mapsUrl);
 const cta = (a: string) => t(lang, a === 'call' ? 'asporto.cta.call' : a === 'whatsapp' ? (hasWhatsapp ? 'asporto.cta.whatsapp' : 'asporto.cta.call') : 'asporto.cta.map');
 ---
-<section class="section theme-polenta risen" id="asporto">
+<section class="section theme-oliva risen has-contours" id="asporto">
   <svg class="curve-top" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 Q500 -100 1000 100 Z" /></svg>
+  <Contours />
   <div class="sec-head">
     <p class="eyebrow">{t(lang, 'asporto.eyebrow')}</p>
     <h2>{t(lang, 'asporto.title')}</h2>

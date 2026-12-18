@@ -97,16 +97,3 @@ export function initDrift() {
   });
 }
 
-// Footer wordmark fills the full width.
-export function initFootMark() {
-  const mark = document.querySelector<HTMLElement>('.foot-mark');
-  const span = mark?.querySelector<HTMLElement>('span');
-  if (!mark || !span) return;
-  const fit = () => {
-    mark.style.fontSize = '100px';
-    mark.style.fontSize = (100 * mark.clientWidth / span.offsetWidth).toFixed(2) + 'px';
-  };
-  fontsReady().then(fit);
-  addEventListener('resize', fit);
-  fit();
-}

@@ -30,13 +30,40 @@ node tools/shoot.cjs http://127.0.0.1:4322/ .tmp/shots 1440,390
 | Phone, WhatsApp, Instagram, company data (P.IVA), stats, owner quote approval | `src/data/site.json` |
 | Interface copy in 3 languages | `src/i18n/ui.ts` |
 | Sections | `src/components/*.astro` |
-| Motion (scroll, reveals, filter, cursor trail…) | `src/scripts/*.ts` |
-| Styles and design tokens | `src/styles/global.css` |
+| Motion (scroll, reveals, filter, hero logo fall…) | `src/scripts/*.ts` |
+| Styles and design tokens (palette below) | `src/styles/global.css` |
+| Logo, motto, brand olive (vectors from the menu cover) | `src/data/brand.json`, `public/brand/` |
 | Photos (optimised to AVIF/WebP at build) | `src/assets/img/` |
 | Hero and card videos | `public/video/` |
 | Asset sources and licences | `assets/CREDITS.md` |
 | Design reference analysis (never deployed) | `reference/NOTES.md` |
 | Research on the restaurant | `research/PIZZERIA.md` |
+
+### Brand
+
+The look follows the restaurant's own menu: the handwritten **alTorchio** logo with
+**good food | good mood**, its olive and the contour lines on the cover. The logo is
+vector path data (`src/data/brand.json`), drawn once per page by `BrandSprite.astro`
+and reused by `Logo.astro`; it scales and takes the text colour.
+
+| Token | Hex | Use |
+|---|---|---|
+| `--oliva` | `#998d66` | the menu's olive: takeaway band, intro, share cards |
+| `--scuro` | `#322e20` | deep olive for dark bands, the footer and the bars |
+| `--oliva-chiara` | `#cdbf8c` | highlights on dark (map street and pin, text selection) |
+| `--farina` | `#f6efdc` | cream text on dark |
+| `--pomodoro` | `#c23b22` | [DA CONFERMARE] markers only |
+
+White on the olive is 3.3:1, so it is only used for the logo; text on olive is `#1f1c12`.
+The menu's own typefaces (a script and a geometric sans) aren't free to self-host, so the
+site keeps Instrument Serif and Inter. If the logo changes, export the new menu cover and
+rerun the commands below (the contour images in `public/brand/` are fixed crops):
+
+```bash
+pdftocairo -svg -f 1 -l 1 menu.pdf cover.svg
+python3 -I tools/make-brand.py cover.svg   # → src/data/brand.json (logo + motto)
+node tools/make-og.mjs                     # → public/og/og-{it,en,de}.jpg
+```
 
 ### [DA CONFERMARE]
 
