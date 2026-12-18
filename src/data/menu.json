@@ -1,149 +1,1325 @@
 {
-  "confirmed": false,
-  "note": {
-    "it": "Menu d'esempio: nomi, ingredienti e prezzi in attesa del menu ufficiale.",
-    "en": "Sample menu: names, ingredients and prices pending the official menu.",
-    "de": "Beispielkarte: Namen, Zutaten und Preise folgen mit der offiziellen Karte."
-  },
-  "glutenFreeNote": {
-    "confirmed": false,
-    "it": "Base senza glutine su richiesta.",
-    "en": "Gluten-free base on request.",
-    "de": "Glutenfreier Boden auf Anfrage."
-  },
+  "confirmed": true,
+  "source": "Menu ufficiale (PDF, 19 pagine), ricevuto il 18/12/2026",
   "categories": [
-    { "id": "classiche", "label": { "it": "Classiche", "en": "Classics", "de": "Klassiker" } },
-    { "id": "speciali", "label": { "it": "Speciali", "en": "Specials", "de": "Spezialitäten" } },
-    { "id": "bianche", "label": { "it": "Bianche", "en": "White", "de": "Weiße Pizzen" } }
+    {
+      "id": "classiche",
+      "label": {
+        "it": "Classiche",
+        "en": "Classics",
+        "de": "Klassiker"
+      }
+    },
+    {
+      "id": "speciali",
+      "label": {
+        "it": "Speciali",
+        "en": "Specials",
+        "de": "Specials"
+      }
+    },
+    {
+      "id": "bianche",
+      "label": {
+        "it": "Bianche",
+        "en": "White",
+        "de": "Weiße"
+      }
+    },
+    {
+      "id": "gourmet",
+      "label": {
+        "it": "Gourmet",
+        "en": "Gourmet",
+        "de": "Gourmet"
+      }
+    }
   ],
+  "courses": [
+    {
+      "id": "antipasti",
+      "label": {
+        "it": "Antipasti",
+        "en": "Starters",
+        "de": "Vorspeisen"
+      }
+    },
+    {
+      "id": "primi",
+      "label": {
+        "it": "Primi",
+        "en": "First courses",
+        "de": "Erste Gänge"
+      }
+    },
+    {
+      "id": "secondi",
+      "label": {
+        "it": "Secondi",
+        "en": "Second courses",
+        "de": "Hauptspeisen"
+      }
+    },
+    {
+      "id": "insalate",
+      "label": {
+        "it": "Insalate",
+        "en": "Salads",
+        "de": "Salate"
+      }
+    },
+    {
+      "id": "contorni",
+      "label": {
+        "it": "Contorni",
+        "en": "Sides",
+        "de": "Beilagen"
+      }
+    },
+    {
+      "id": "dolci",
+      "label": {
+        "it": "Dolci",
+        "en": "Desserts",
+        "de": "Desserts"
+      }
+    }
+  ],
+  "extras": {
+    "cover": 1.5,
+    "takeaway": 0.5,
+    "toppingsFrom": 0.5,
+    "toppingsTo": 3
+  },
+  "frozenNote": {
+    "it": "* Per alcuni piatti è previsto l’utilizzo del prodotto fresco abbattuto oppure del prodotto congelato di qualità.",
+    "en": "* Product blast-chilled fresh or high-quality frozen.",
+    "de": "* Schockgefrostetes Frischprodukt oder Qualitäts-Tiefkühlware."
+  },
+  "allergenLegendConfirmed": false,
+  "pdf": "/menu/menu-al-torchio.pdf",
   "pizzas": [
     {
       "name": "Marinara",
       "category": "classiche",
-      "glutenFree": true,
-      "price": null,
-      "confirmed": false,
-      "source": "esempio",
-      "ingredients": { "it": "pomodoro, aglio, origano, olio extravergine", "en": "tomato, garlic, oregano, extra virgin olive oil", "de": "Tomate, Knoblauch, Oregano, natives Olivenöl extra" }
+      "price": 6,
+      "allergens": "1",
+      "ingredients": {
+        "it": "pomodoro, aglio, origano",
+        "en": "Tomato, garlic, oregano",
+        "de": "Tomatensauce, Knoblauch, Oregano"
+      },
+      "confirmed": true
     },
     {
       "name": "Margherita",
       "category": "classiche",
-      "glutenFree": true,
-      "price": null,
-      "confirmed": false,
-      "source": "segnalata dai clienti",
-      "ingredients": { "it": "pomodoro, mozzarella, basilico", "en": "tomato, mozzarella, basil", "de": "Tomate, Mozzarella, Basilikum" }
+      "price": 7,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella",
+        "en": "Tomato, mozzarella",
+        "de": "Tomatensauce, Mozzarella"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Perla",
+      "category": "classiche",
+      "price": 8,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella di bufala",
+        "en": "Tomato, buffalo mozzarella",
+        "de": "Tomatensauce, Büffelmozzarella"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Tonno e cipolle",
+      "category": "classiche",
+      "price": 8.5,
+      "allergens": "1·4·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, tonno, cipolle",
+        "en": "Tomato, mozzarella, tuna, onions",
+        "de": "Tomatensauce, Mozzarella, Thunfisch, Zwiebeln"
+      },
+      "confirmed": true
     },
     {
       "name": "Diavola",
       "category": "classiche",
-      "glutenFree": true,
-      "price": null,
-      "confirmed": false,
-      "source": "esempio",
-      "ingredients": { "it": "pomodoro, mozzarella, salame piccante", "en": "tomato, mozzarella, spicy salami", "de": "Tomate, Mozzarella, scharfe Salami" }
+      "price": 8,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, salamino piccante",
+        "en": "Tomato, mozzarella, spicy salami",
+        "de": "Tomatensauce, Mozzarella, scharfe Salami"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Patatosa",
+      "category": "classiche",
+      "price": 8,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, patatine fritte*",
+        "en": "Tomato, mozzarella, French fries*",
+        "de": "Tomatensauce, Mozzarella, Pommes Frites*"
+      },
+      "confirmed": true
     },
     {
       "name": "Prosciutto e funghi",
       "category": "classiche",
-      "glutenFree": false,
-      "price": null,
-      "confirmed": false,
-      "source": "esempio",
-      "ingredients": { "it": "pomodoro, mozzarella, prosciutto cotto, funghi", "en": "tomato, mozzarella, cooked ham, mushrooms", "de": "Tomate, Mozzarella, Kochschinken, Pilze" }
+      "price": 8,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, prosciutto, funghi",
+        "en": "Tomato, mozzarella, ham, mushrooms",
+        "de": "Tomatensauce, Mozzarella, Schinken, Pilze"
+      },
+      "confirmed": true
     },
     {
       "name": "Capricciosa",
       "category": "classiche",
-      "glutenFree": false,
-      "price": null,
-      "confirmed": false,
-      "source": "esempio",
-      "ingredients": { "it": "pomodoro, mozzarella, prosciutto cotto, funghi, carciofi, olive", "en": "tomato, mozzarella, cooked ham, mushrooms, artichokes, olives", "de": "Tomate, Mozzarella, Kochschinken, Pilze, Artischocken, Oliven" }
+      "price": 8.5,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, prosciutto, funghi, carciofi",
+        "en": "Tomato, mozzarella, ham, mushrooms, artichokes",
+        "de": "Tomatensauce, Mozzarella, Schinken, Pilze, Artischocken"
+      },
+      "confirmed": true
     },
     {
-      "name": "Crudo e cipolla",
-      "category": "speciali",
-      "glutenFree": false,
-      "price": null,
-      "confirmed": false,
-      "source": "segnalata dai clienti",
-      "ingredients": { "it": "pomodoro, mozzarella, prosciutto crudo, cipolla", "en": "tomato, mozzarella, prosciutto crudo, onion", "de": "Tomate, Mozzarella, Rohschinken, Zwiebeln" }
+      "name": "Vegetariana",
+      "category": "classiche",
+      "price": 10,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, peperoni, zucchine, melanzane, spinaci*, mais, radicchio",
+        "en": "Tomato, mozzarella, bell peppers, zucchini, eggplants, spinach*, corn, radicchio",
+        "de": "Tomatensauce, Mozzarella, Paprika, Zucchini, Auberginen, Spinat*, Mais, Radicchio"
+      },
+      "confirmed": true
     },
     {
-      "name": "Speck",
+      "name": "Viennese",
+      "category": "classiche",
+      "price": 8,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, würstel",
+        "en": "Tomato, mozzarella, Vienna sausage (würstel)",
+        "de": "Tomatensauce, Mozzarella, Würstel"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Napoli",
+      "category": "classiche",
+      "price": 8.5,
+      "allergens": "1·4·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, acciughe del Cantabrico",
+        "en": "Tomato, mozzarella, Cantabrian anchovies",
+        "de": "Tomatensauce, Mozzarella, kantabrische Sardellen"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Pioggia",
+      "category": "classiche",
+      "price": 7.5,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, doppia mozzarella",
+        "en": "Tomato, double mozzarella",
+        "de": "Tomatensauce, doppelt Mozzarella"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "4 Formaggi",
+      "category": "classiche",
+      "price": 8.5,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, vezzena, gorgonzola, edamer",
+        "en": "Tomato, mozzarella, Vezzena cheese, gorgonzola, edam",
+        "de": "Tomatensauce, Mozzarella, Vezzena-Käse, Gorgonzola, Edamer"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Spinaci e ricotta",
+      "category": "classiche",
+      "price": 8,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, spinaci*, ricotta",
+        "en": "Tomato, mozzarella, spinach*, ricotta",
+        "de": "Tomatensauce, Mozzarella, Spinat*, Ricotta"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Romana",
+      "category": "classiche",
+      "price": 9.5,
+      "allergens": "1·4·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, acciughe del Cantabrico, capperi, olive taggiasche",
+        "en": "Tomato, mozzarella, Cantabrian anchovies, capers, Taggiasca olives",
+        "de": "Tomatensauce, Mozzarella, kantabrische Sardellen, Kapern, Taggiasca-Oliven"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "4 Stagioni",
+      "category": "classiche",
+      "price": 9.5,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, prosciutto, funghi, carciofi, asparagi",
+        "en": "Tomato, mozzarella, ham, mushrooms, artichokes, asparagus",
+        "de": "Tomatensauce, Mozzarella, Schinken, Pilze, Artischocken, Spargel"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Calzone",
+      "category": "classiche",
+      "price": 10,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, prosciutto, ricotta, funghi, origano",
+        "en": "Tomato, mozzarella, ham, ricotta, mushrooms, oregano",
+        "de": "Tomatensauce, Mozzarella, Schinken, Ricotta, Pilze, Oregano"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Biancaneve",
       "category": "speciali",
-      "glutenFree": false,
-      "price": null,
+      "price": 10,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, pancetta, salamino, ricotta affumicata",
+        "en": "Tomato, mozzarella, bacon, salami, smoked ricotta",
+        "de": "Tomatensauce, Mozzarella, Bacon, Salami, geräucherter Ricotta"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Esagerata",
+      "category": "speciali",
+      "price": 9.5,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, patate lesse, salsiccia, cipolle, aglio",
+        "en": "Tomato, mozzarella, boiled potatoes, sausage, onions, garlic",
+        "de": "Tomatensauce, Mozzarella, Wurst, Salzkartoffeln, Zwiebeln, Knoblauch"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Cenote",
+      "category": "speciali",
+      "price": 9.5,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, peperoni, pancetta, cipolle, peperoncino",
+        "en": "Tomato, mozzarella, bell peppers, bacon, onions, chili pepper",
+        "de": "Tomatensauce, Mozzarella, Paprika, Bacon, Zwiebeln, Chili"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Concilio",
+      "category": "speciali",
+      "price": 10.5,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, carne salada, grana, olio EVO",
+        "en": "Tomato, mozzarella, “carne salada” (cured beef), Grana cheese, extra virgin olive oil",
+        "de": "Tomatensauce, Mozzarella, „Carne Salada“ (gepökeltes Rindfleisch), Grana-Käse, natives Olivenöl extra"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Rocky",
+      "category": "speciali",
+      "price": 10,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, prosciutto crudo San Daniele, philadelphia",
+        "en": "Tomato, mozzarella, San Daniele prosciutto, Philadelphia cream cheese",
+        "de": "Tomatensauce, Mozzarella, San Daniele Rohschinken, Philadelphia"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Carbonara",
+      "category": "speciali",
+      "price": 8.5,
+      "allergens": "1·3·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, pancetta, uovo, pepe fresco",
+        "en": "Tomato, mozzarella, bacon, egg, fresh pepper",
+        "de": "Tomatensauce, Mozzarella, Bacon, Ei, frischer Pfeffer"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Sfiziosa",
+      "category": "speciali",
+      "price": 10,
+      "allergens": "1·7·8·12",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, speck, philadelphia, noci",
+        "en": "Tomato, mozzarella, speck (smoked ham), Philadelphia, walnuts",
+        "de": "Tomatensauce, Mozzarella, Speck, Philadelphia, Walnüsse"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Pescatora",
+      "category": "speciali",
+      "price": 10,
+      "allergens": "1·2·4·7·12·14",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, gamberetti, cozze",
+        "en": "Tomato, mozzarella, shrimps, mussels",
+        "de": "Tomatensauce, Mozzarella, Garnelen, Miesmuscheln"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Misto mare",
+      "category": "speciali",
+      "price": 11,
+      "allergens": "1·2·4·7·12·14",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, gamberetti, granchio, salmone",
+        "en": "Tomato, mozzarella, shrimps, crab, salmon",
+        "de": "Tomatensauce, Mozzarella, Garnelen, Krebsfleisch, Lachs"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Bruschetta",
+      "category": "speciali",
+      "price": 9,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, pomodoro fresco, aglio",
+        "en": "Tomato, mozzarella, fresh tomato, garlic",
+        "de": "Tomatensauce, Mozzarella, frische Tomaten, Knoblauch"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Peppa Pig",
+      "category": "speciali",
+      "price": 9,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, porchetta, scaglie di grana",
+        "en": "Tomato, mozzarella, roast pork (porchetta), Grana flakes",
+        "de": "Tomatensauce, Mozzarella, Porchetta (Rollbraten), Grana-Flocken"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Trentina",
+      "category": "speciali",
+      "price": 9.5,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, salsiccia, gorgonzola",
+        "en": "Tomato, mozzarella, sausage, gorgonzola",
+        "de": "Tomatensauce, Mozzarella, Wurst, Gorgonzola"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Deliziosa",
+      "category": "speciali",
+      "price": 10.5,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, crudo San Daniele, pomodoro fresco, scaglie di grana",
+        "en": "Tomato, mozzarella, San Daniele prosciutto, fresh tomato, Grana flakes",
+        "de": "Tomatensauce, Mozzarella, San Daniele Rohschinken, frische Tomaten, Grana-Flocken"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Carpaccio",
+      "category": "speciali",
+      "price": 10.5,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, carpaccio, rucola, scaglie di grana",
+        "en": "Tomato, mozzarella, beef carpaccio, rocket, Grana flakes",
+        "de": "Tomatensauce, Mozzarella, Rinder-Carpaccio, Rucola, Grana-Flocken"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Estiva",
+      "category": "speciali",
+      "price": 9.5,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, pomodoro fresco, rucola, aglio",
+        "en": "Tomato, mozzarella, fresh tomato, rocket, garlic",
+        "de": "Tomatensauce, Mozzarella, frische Tomaten, Rucola, Knoblauch"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Bufalina",
+      "category": "speciali",
+      "price": 10,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella di bufala, pomodorini, pesto di basilico",
+        "en": "Tomato, buffalo mozzarella, cherry tomatoes, basil pesto",
+        "de": "Tomatensauce, Büffelmozzarella, Kirschtomaten, Basilikumpesto"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Boscaiola",
+      "category": "speciali",
+      "price": 9.5,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, funghi misti di bosco trifolati, sopressa, grana",
+        "en": "Tomato, mozzarella, sautéed mixed wild mushrooms, sopressa salami, Grana cheese",
+        "de": "Tomatensauce, Mozzarella, sautierte gemischte Waldpilze, Sopressa-Salami, Grana-Käse"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Patate rosmarino",
+      "category": "speciali",
+      "price": 9,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, patate lesse, rosmarino, pancetta affumicata",
+        "en": "Tomato, mozzarella, boiled potatoes, rosemary, smoked bacon",
+        "de": "Tomatensauce, Mozzarella, Salzkartoffeln, Rosmarin, geräucherter Bacon"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Bassanese",
+      "category": "speciali",
+      "price": 8,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, asparagi bianchi",
+        "en": "Tomato, mozzarella, white asparagus, egg",
+        "de": "Tomatensauce, Mozzarella, weißer Spargel, Ei"
+      },
       "confirmed": false,
-      "source": "segnalata dai clienti",
-      "ingredients": { "it": "pomodoro, mozzarella, speck", "en": "tomato, mozzarella, speck", "de": "Tomate, Mozzarella, Speck" }
+      "note": "Nel menu l'uovo compare solo in inglese e tedesco, e gli allergeni (1·7) non includono il 3 (uova)."
+    },
+    {
+      "name": "Torchio",
+      "category": "speciali",
+      "price": 10,
+      "allergens": "1·3·7",
+      "ingredients": {
+        "it": "a sorpresa",
+        "en": "Surprise",
+        "de": "Überraschung"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Rustica",
+      "category": "speciali",
+      "price": 10,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, porcini, gorgonzola, speck",
+        "en": "Tomato, mozzarella, porcini mushrooms, gorgonzola, speck",
+        "de": "Tomatensauce, Mozzarella, Steinpilze, Gorgonzola, Speck"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Tricolore",
+      "category": "speciali",
+      "price": 10,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, pomodorini, brie, rucola, scaglie di grana",
+        "en": "Tomato, mozzarella, cherry tomatoes, brie, rocket, Grana flakes",
+        "de": "Tomatensauce, Mozzarella, Kirschtomaten, Brie, Rucola, Grana-Flocken"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Trevigiana",
+      "category": "speciali",
+      "price": 8.5,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, radicchio, pancetta affumicata",
+        "en": "Tomato, mozzarella, radicchio, smoked bacon",
+        "de": "Tomatensauce, Mozzarella, Radicchio, geräucherter Bacon"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Calabrese",
+      "category": "bianche",
+      "price": 7,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "mozzarella, aglio, peperoncino",
+        "en": "Mozzarella, garlic, chili pepper",
+        "de": "Mozzarella, Knoblauch, Chili"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Trevizola",
+      "category": "bianche",
+      "price": 9,
+      "allergens": "1·7·8·12",
+      "ingredients": {
+        "it": "mozzarella, radicchio, gorgonzola, noci",
+        "en": "Mozzarella, radicchio, gorgonzola, walnuts",
+        "de": "Mozzarella, Radicchio, Gorgonzola, Walnüsse"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Porcini",
+      "category": "bianche",
+      "price": 9.5,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "mozzarella, brie, porcini trifolati, rucola",
+        "en": "Mozzarella, brie, sautéed porcini mushrooms, rocket",
+        "de": "Mozzarella, Brie, sautierte Steinpilze, Rucola"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Bologna",
+      "category": "bianche",
+      "price": 12,
+      "allergens": "1·7·8·12",
+      "ingredients": {
+        "it": "mozzarella, mortadella, burrata, granella e pesto di pistacchi",
+        "en": "Mozzarella, mortadella, burrata, chopped pistachios and pistachio pesto",
+        "de": "Mozzarella, Mortadella, Burrata, gehackte Pistazien und Pistazienpesto"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Carrettiera",
+      "category": "bianche",
+      "price": 11,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "mozzarella, friarielli, salsiccia, provola",
+        "en": "Mozzarella, broccoli rabe (friarielli), sausage, provola cheese",
+        "de": "Mozzarella, Stängelkohl (Friarielli), Wurst, Provola-Käse"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Norvegese",
+      "category": "bianche",
+      "price": 11,
+      "allergens": "1·4·7",
+      "ingredients": {
+        "it": "mozzarella, rucola, salmone affumicato, philadelphia",
+        "en": "Mozzarella, rocket, smoked salmon, Philadelphia",
+        "de": "Mozzarella, Rucola, Räucherlachs, Philadelphia"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Queen",
+      "category": "gourmet",
+      "price": 14,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, burrata, crudo San Daniele, pomodorini, basilico fresco, glassa di aceto balsamico",
+        "en": "Tomato, burrata, San Daniele prosciutto, cherry tomatoes, fresh basil, balsamic glaze",
+        "de": "Tomatensauce, Burrata, San Daniele Rohschinken, Kirschtomaten, frischer Basilikum, Balsamico-Reduktion"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Alpina",
+      "category": "gourmet",
+      "price": 14,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, vezzena, funghi misti, bresaola, fiori edibili",
+        "en": "Tomato, mozzarella, Vezzena cheese, mixed mushrooms, bresaola, edible flowers",
+        "de": "Tomatensauce, Mozzarella, Vezzena-Käse, gemischte Pilze, Bresaola, essbare Blüten"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Good Mood",
+      "category": "gourmet",
+      "price": 12,
+      "allergens": "1·7·8",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, speck in cottura, philadelphia, granella di pistacchi",
+        "en": "Tomato, mozzarella, baked speck, Philadelphia, chopped pistachios",
+        "de": "Tomatensauce, Mozzarella, mitgebackener Speck, Philadelphia, gehackte Pistazien"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Scacco matto",
+      "category": "gourmet",
+      "price": 13,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, melanzane, burrata, scaglie di grana, basilico fresco, olio EVO",
+        "en": "Tomato, mozzarella, eggplants, burrata, Grana flakes, fresh basil, extra virgin olive oil",
+        "de": "Tomatensauce, Mozzarella, Auberginen, Burrata, Grana-Flocken, frischer Basilikum, natives Olivenöl extra"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Come al mare",
+      "category": "gourmet",
+      "price": 14,
+      "allergens": "7·8·9",
+      "ingredients": {
+        "it": "mozzarella, mazzancolle, zucchine grigliate, burrata, granella e pesto di pistacchi",
+        "en": "Mozzarella, king prawns, grilled zucchini, burrata, chopped pistachios and pistachio pesto",
+        "de": "Mozzarella, Garnelen (Mazzancolle), gegrillte Zucchini, Burrata, gehackte Pistazien und Pistazienpesto"
+      },
+      "confirmed": false,
+      "note": "Allergeni nel menu: 7·8·9. Mancano l'1 (glutine, è una pizza) e il 2 (crostacei, mazzancolle)."
+    },
+    {
+      "name": "Screanzata",
+      "category": "gourmet",
+      "price": 14,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, provola, friarielli, ’nduja calabrese, burrata, tarallo sbriciolato",
+        "en": "Tomato, mozzarella, provola, broccoli rabe, ’nduja (spicy pork paste), burrata, crumbled tarallo",
+        "de": "Tomatensauce, Mozzarella, Provola, Stängelkohl, kalabrische ’Nduja, Burrata, zerbröselter Tarallo"
+      },
+      "confirmed": true
     },
     {
       "name": "Mediterranea",
-      "category": "speciali",
-      "glutenFree": false,
-      "price": null,
-      "confirmed": false,
-      "source": "segnalata dai clienti",
-      "ingredients": { "it": "ingredienti da confermare", "en": "ingredients to be confirmed", "de": "Zutaten folgen" }
+      "category": "gourmet",
+      "price": 12.5,
+      "allergens": "1·4·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, acciughe del Cantabrico, olive taggiasche, pomodorini datterini, origano, basilico fresco, olio EVO",
+        "en": "Tomato, mozzarella, Cantabrian anchovies, Taggiasca olives, Datterini tomatoes, oregano, fresh basil, extra virgin olive oil",
+        "de": "Tomatensauce, Mozzarella, kantabrische Sardellen, Taggiasca-Oliven, Datterini-Tomaten, Oregano, frischer Basilikum, natives Olivenöl extra"
+      },
+      "confirmed": true
     },
     {
-      "name": "Quattro formaggi",
-      "category": "bianche",
-      "glutenFree": false,
-      "price": null,
-      "confirmed": false,
-      "source": "esempio",
-      "ingredients": { "it": "mozzarella, gorgonzola, formaggi misti", "en": "mozzarella, gorgonzola, mixed cheeses", "de": "Mozzarella, Gorgonzola, gemischte Käse" }
+      "name": "Greca",
+      "category": "gourmet",
+      "price": 13,
+      "allergens": "1·7",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, feta, olive taggiasche, peperoni, cipolla, origano, pomodoro fresco, olio EVO",
+        "en": "Tomato, mozzarella, feta, Taggiasca olives, bell peppers, onion, oregano, fresh tomato, extra virgin olive oil",
+        "de": "Tomatensauce, Mozzarella, Feta, Taggiasca-Oliven, Paprika, Zwiebel, Oregano, frische Tomaten, natives Olivenöl extra"
+      },
+      "confirmed": true
     },
     {
-      "name": "Focaccia",
-      "category": "bianche",
-      "glutenFree": true,
-      "price": null,
-      "confirmed": false,
-      "source": "esempio",
-      "ingredients": { "it": "olio extravergine, rosmarino, sale grosso", "en": "extra virgin olive oil, rosemary, coarse salt", "de": "natives Olivenöl extra, Rosmarin, grobes Salz" }
+      "name": "Affumicata",
+      "category": "gourmet",
+      "price": 12.5,
+      "allergens": "1·7·11",
+      "ingredients": {
+        "it": "pomodoro, mozzarella, patate lesse, provola, porchetta, salsa BBQ",
+        "en": "Tomato, mozzarella, boiled potatoes, provola, porchetta, BBQ sauce",
+        "de": "Tomatensauce, Mozzarella, Salzkartoffeln, Provola, Porchetta, Barbecuesauce"
+      },
+      "confirmed": true
+    },
+    {
+      "name": "Pizza fritta",
+      "category": "gourmet",
+      "price": 13,
+      "allergens": "1·5·7·8·9",
+      "ingredients": {
+        "it": "doppia cottura: pomodoro, mozzarella, speck, burrata, noci, miele",
+        "en": "Fried pizza, double cooking: tomato, mozzarella, speck, burrata, walnuts, honey",
+        "de": "Frittierte Pizza, doppelt gebacken: Tomatensauce, Mozzarella, Speck, Burrata, Walnüsse, Honig"
+      },
+      "confirmed": true
     }
   ],
   "kitchen": [
     {
-      "name": { "it": "Tortelli del giorno", "en": "Tortelli of the day", "de": "Tortelli des Tages" },
-      "detail": { "it": "ripieno diverso ogni giorno", "en": "a different filling every day", "de": "jeden Tag eine andere Füllung" },
-      "price": null,
-      "confirmed": false
+      "course": "antipasti",
+      "name": {
+        "it": "Cocktail di gamberi",
+        "en": "Shrimp cocktail",
+        "de": "Krabbencocktail"
+      },
+      "detail": {
+        "it": "",
+        "en": "",
+        "de": ""
+      },
+      "price": 10,
+      "allergens": "3·4",
+      "featured": false,
+      "confirmed": false,
+      "note": "Allergeni nel menu: 3·4. I gamberi sono crostacei (2)."
     },
     {
-      "name": { "it": "Spaghetti alla pescatora", "en": "Spaghetti alla pescatora", "de": "Spaghetti alla pescatora" },
-      "detail": { "it": "frutti di mare", "en": "seafood", "de": "Meeresfrüchte" },
-      "price": null,
+      "course": "antipasti",
+      "name": {
+        "it": "Insalata di polipo alla greca",
+        "en": "Greek-style octopus salad",
+        "de": "Oktopussalat nach griechischer Art"
+      },
+      "detail": {
+        "it": "",
+        "en": "",
+        "de": ""
+      },
+      "price": 15,
+      "allergens": "1·2·4·5·8·9·14",
+      "featured": false,
       "confirmed": true
     },
     {
-      "name": { "it": "Cozze e vongole", "en": "Mussels and clams", "de": "Miesmuscheln und Venusmuscheln" },
-      "detail": { "it": "in padella", "en": "pan-cooked", "de": "aus der Pfanne" },
-      "price": null,
-      "confirmed": false
+      "course": "antipasti",
+      "name": {
+        "it": "Cozze e gamberoni*",
+        "en": "Mussels and king prawns*",
+        "de": "Miesmuscheln und Riesengarnelen*"
+      },
+      "detail": {
+        "it": "alla marinara",
+        "en": "marinara style",
+        "de": "nach Seemannsart"
+      },
+      "price": 14,
+      "allergens": "4·14",
+      "featured": true,
+      "confirmed": false,
+      "note": "Allergeni nel menu: 4·14. I gamberoni sono crostacei (2)."
     },
     {
-      "name": { "it": "Fritto misto", "en": "Fritto misto", "de": "Fritto misto" },
-      "detail": { "it": "pesce di mare", "en": "mixed fried seafood", "de": "frittierte Meeresfrüchte" },
-      "price": null,
+      "course": "antipasti",
+      "name": {
+        "it": "Carne salada",
+        "en": "Carne salada",
+        "de": "Carne Salada"
+      },
+      "detail": {
+        "it": "rucola e grana",
+        "en": "cured beef, rocket, Grana flakes",
+        "de": "mit Rucola und Grana-Flocken"
+      },
+      "price": 13,
+      "allergens": "7",
+      "featured": false,
       "confirmed": true
     },
     {
-      "name": { "it": "Tagliata", "en": "Tagliata", "de": "Tagliata" },
-      "detail": { "it": "all'aceto balsamico", "en": "sliced steak, balsamic vinegar", "de": "Rindersteak, Balsamico" },
-      "price": null,
+      "course": "antipasti",
+      "name": {
+        "it": "Tagliere trentino",
+        "en": "Trentino platter",
+        "de": "Trentiner Platte"
+      },
+      "detail": {
+        "it": "salumi e formaggi · per 2 (per 4: € 22)",
+        "en": "cold cuts & cheese · for 2 (for 4: € 22)",
+        "de": "Aufschnitt & Käse · für 2 (für 4: € 22)"
+      },
+      "price": 15,
+      "allergens": "1·7",
+      "featured": true,
       "confirmed": true
     },
     {
-      "name": { "it": "Tiramisù", "en": "Tiramisù", "de": "Tiramisù" },
-      "detail": { "it": "da dividere, o no", "en": "to share, or not", "de": "zum Teilen, oder nicht" },
-      "price": null,
-      "confirmed": false
+      "course": "antipasti",
+      "name": {
+        "it": "Caprese di bufala",
+        "en": "Buffalo mozzarella Caprese",
+        "de": "Caprese mit Büffelmozzarella"
+      },
+      "detail": {
+        "it": "",
+        "en": "",
+        "de": ""
+      },
+      "price": 15,
+      "allergens": "7",
+      "featured": false,
+      "confirmed": true
+    },
+    {
+      "course": "primi",
+      "name": {
+        "it": "Spaghetti alla pescatora",
+        "en": "Seafood spaghetti",
+        "de": "Spaghetti mit Meeresfrüchten"
+      },
+      "detail": {
+        "it": "frutti di mare",
+        "en": "mixed seafood",
+        "de": "Meeresfrüchte"
+      },
+      "price": 15,
+      "allergens": "1·2·4·9·14",
+      "featured": true,
+      "confirmed": true
+    },
+    {
+      "course": "primi",
+      "name": {
+        "it": "Pappardelle al ragù",
+        "en": "Pappardelle with meat sauce",
+        "de": "Pappardelle mit Fleischragout"
+      },
+      "detail": {
+        "it": "",
+        "en": "",
+        "de": ""
+      },
+      "price": 11,
+      "allergens": "1·7·9",
+      "featured": true,
+      "confirmed": true
+    },
+    {
+      "course": "primi",
+      "name": {
+        "it": "Pennette all’arrabbiata",
+        "en": "Pennette all’arrabbiata",
+        "de": "Pennette all’Arrabbiata"
+      },
+      "detail": {
+        "it": "piccanti",
+        "en": "spicy",
+        "de": "scharf"
+      },
+      "price": 10,
+      "allergens": "1·9",
+      "featured": false,
+      "confirmed": true
+    },
+    {
+      "course": "primi",
+      "name": {
+        "it": "Pennette al pomodoro",
+        "en": "Pennette with tomato sauce",
+        "de": "Pennette mit Tomatensauce"
+      },
+      "detail": {
+        "it": "",
+        "en": "",
+        "de": ""
+      },
+      "price": 8,
+      "allergens": "1·9",
+      "featured": false,
+      "confirmed": true
+    },
+    {
+      "course": "secondi",
+      "name": {
+        "it": "Insalata di pesce",
+        "en": "Fish salad",
+        "de": "Fischsalat"
+      },
+      "detail": {
+        "it": "",
+        "en": "",
+        "de": ""
+      },
+      "price": 15,
+      "allergens": "2·4",
+      "featured": false,
+      "confirmed": true
+    },
+    {
+      "course": "secondi",
+      "name": {
+        "it": "Frittura mista*",
+        "en": "Mixed fried seafood*",
+        "de": "Gemischter frittierter Fisch*"
+      },
+      "detail": {
+        "it": "di pesce",
+        "en": "fritto misto",
+        "de": "Fritto misto"
+      },
+      "price": 15,
+      "allergens": "1·2·4",
+      "featured": true,
+      "confirmed": true
+    },
+    {
+      "course": "secondi",
+      "name": {
+        "it": "Tagliata di manzo",
+        "en": "Sliced beef (tagliata)",
+        "de": "Rindfleisch-Tagliata"
+      },
+      "detail": {
+        "it": "aceto balsamico · rucola · grana",
+        "en": "balsamic vinegar · rocket · Grana",
+        "de": "Balsamico · Rucola · Grana"
+      },
+      "price": 17,
+      "allergens": "7",
+      "featured": true,
+      "confirmed": true
+    },
+    {
+      "course": "secondi",
+      "name": {
+        "it": "Cotoletta alla milanese",
+        "en": "Milanese cutlet",
+        "de": "Schnitzel nach Mailänder Art"
+      },
+      "detail": {
+        "it": "",
+        "en": "veal or pork",
+        "de": "Kalb oder Schwein"
+      },
+      "price": 10,
+      "allergens": "1·3",
+      "featured": false,
+      "confirmed": true
+    },
+    {
+      "course": "insalate",
+      "name": {
+        "it": "Insalata Sapori di mare",
+        "en": "Sapori di mare salad",
+        "de": "Salat Sapori di mare"
+      },
+      "detail": {
+        "it": "salmone affumicato, gamberetti, cipolle di Tropea, pistacchi",
+        "en": "smoked salmon, shrimps, Tropea onions, pistachios",
+        "de": "Räucherlachs, Garnelen, Tropea-Zwiebeln, Pistazien"
+      },
+      "price": 12,
+      "allergens": "2·4·8",
+      "featured": false,
+      "confirmed": true
+    },
+    {
+      "course": "insalate",
+      "name": {
+        "it": "Insalata Tonnara",
+        "en": "Tonnara salad",
+        "de": "Salat Tonnara"
+      },
+      "detail": {
+        "it": "tonno, pomodorini, feta, cipolla, tarallo",
+        "en": "tuna, cherry tomatoes, feta, onion, tarallo",
+        "de": "Thunfisch, Kirschtomaten, Feta, Zwiebel, Tarallo"
+      },
+      "price": 11,
+      "allergens": "1·2·4·7",
+      "featured": false,
+      "confirmed": true
+    },
+    {
+      "course": "insalate",
+      "name": {
+        "it": "Insalata Trentina",
+        "en": "Trentina salad",
+        "de": "Salat Trentina"
+      },
+      "detail": {
+        "it": "mela della Val di Non · speck · noci · miele",
+        "en": "Val di Non apple · speck · walnuts · honey",
+        "de": "Nonstaler Apfel · Speck · Walnüsse · Honig"
+      },
+      "price": 11,
+      "allergens": "8",
+      "featured": true,
+      "confirmed": true
+    },
+    {
+      "course": "insalate",
+      "name": {
+        "it": "Insalata Veggy",
+        "en": "Veggy salad",
+        "de": "Salat Veggy"
+      },
+      "detail": {
+        "it": "pomodorini, bufala, olive taggiasche, balsamico",
+        "en": "cherry tomatoes, buffalo mozzarella, Taggiasca olives, balsamic",
+        "de": "Kirschtomaten, Büffelmozzarella, Taggiasca-Oliven, Balsamico"
+      },
+      "price": 11,
+      "allergens": "7",
+      "featured": false,
+      "confirmed": true
+    },
+    {
+      "course": "contorni",
+      "name": {
+        "it": "Patate fritte*",
+        "en": "French fries*",
+        "de": "Pommes Frites*"
+      },
+      "detail": {
+        "it": "",
+        "en": "",
+        "de": ""
+      },
+      "price": 5,
+      "allergens": "",
+      "featured": false,
+      "confirmed": true
+    },
+    {
+      "course": "contorni",
+      "name": {
+        "it": "Verdure grigliate",
+        "en": "Grilled vegetables",
+        "de": "Gegrilltes Gemüse"
+      },
+      "detail": {
+        "it": "",
+        "en": "",
+        "de": ""
+      },
+      "price": 5,
+      "allergens": "",
+      "featured": false,
+      "confirmed": true
+    },
+    {
+      "course": "contorni",
+      "name": {
+        "it": "Insalata mista",
+        "en": "Mixed salad",
+        "de": "Gemischter Salat"
+      },
+      "detail": {
+        "it": "",
+        "en": "",
+        "de": ""
+      },
+      "price": 4.5,
+      "allergens": "",
+      "featured": false,
+      "confirmed": true
+    },
+    {
+      "course": "contorni",
+      "name": {
+        "it": "Spinaci al naturale*",
+        "en": "Plain spinach*",
+        "de": "Spinat natur*"
+      },
+      "detail": {
+        "it": "",
+        "en": "",
+        "de": ""
+      },
+      "price": 4.5,
+      "allergens": "",
+      "featured": false,
+      "confirmed": true
+    },
+    {
+      "course": "contorni",
+      "name": {
+        "it": "Patate prezzemolate",
+        "en": "Parsley potatoes",
+        "de": "Petersilienkartoffeln"
+      },
+      "detail": {
+        "it": "",
+        "en": "",
+        "de": ""
+      },
+      "price": 4.5,
+      "allergens": "",
+      "featured": false,
+      "confirmed": true
+    },
+    {
+      "course": "dolci",
+      "name": {
+        "it": "Tiramisù",
+        "en": "Tiramisù",
+        "de": "Tiramisù"
+      },
+      "detail": {
+        "it": "",
+        "en": "",
+        "de": ""
+      },
+      "price": 5,
+      "allergens": "1·3·7",
+      "featured": true,
+      "confirmed": true
+    },
+    {
+      "course": "dolci",
+      "name": {
+        "it": "Crema catalana",
+        "en": "Crema catalana",
+        "de": "Crema Catalana"
+      },
+      "detail": {
+        "it": "",
+        "en": "",
+        "de": ""
+      },
+      "price": 5,
+      "allergens": "7",
+      "featured": false,
+      "confirmed": true
+    },
+    {
+      "course": "dolci",
+      "name": {
+        "it": "Gelato ai frutti caldi",
+        "en": "Ice cream with warm berries",
+        "de": "Eis mit heißen Früchten"
+      },
+      "detail": {
+        "it": "",
+        "en": "",
+        "de": ""
+      },
+      "price": 5,
+      "allergens": "7",
+      "featured": false,
+      "confirmed": true
+    },
+    {
+      "course": "dolci",
+      "name": {
+        "it": "Panna cotta",
+        "en": "Panna cotta",
+        "de": "Panna Cotta"
+      },
+      "detail": {
+        "it": "",
+        "en": "",
+        "de": ""
+      },
+      "price": 5,
+      "allergens": "7",
+      "featured": false,
+      "confirmed": true
+    },
+    {
+      "course": "dolci",
+      "name": {
+        "it": "Meringata",
+        "en": "Meringue cake",
+        "de": "Baiser-Kuchen (Meringata)"
+      },
+      "detail": {
+        "it": "",
+        "en": "",
+        "de": ""
+      },
+      "price": 4.5,
+      "allergens": "3·7",
+      "featured": false,
+      "confirmed": true
+    },
+    {
+      "course": "dolci",
+      "name": {
+        "it": "Tortino caldo al cioccolato",
+        "en": "Warm chocolate cake",
+        "de": "Warmes Schokotörtchen"
+      },
+      "detail": {
+        "it": "",
+        "en": "",
+        "de": ""
+      },
+      "price": 5,
+      "allergens": "1·3·7·8",
+      "featured": false,
+      "confirmed": true
+    },
+    {
+      "course": "dolci",
+      "name": {
+        "it": "Tartufo nero o bianco",
+        "en": "Black or white tartufo",
+        "de": "Schwarzes oder weißes Tartufo-Eis"
+      },
+      "detail": {
+        "it": "",
+        "en": "",
+        "de": ""
+      },
+      "price": 4.5,
+      "allergens": "1·3·7",
+      "featured": false,
+      "confirmed": true
+    },
+    {
+      "course": "dolci",
+      "name": {
+        "it": "Sorbetto",
+        "en": "Sorbet",
+        "de": "Sorbet"
+      },
+      "detail": {
+        "it": "in estate",
+        "en": "summer only",
+        "de": "im Sommer"
+      },
+      "price": 3,
+      "allergens": "",
+      "featured": false,
+      "confirmed": true
+    },
+    {
+      "course": "dolci",
+      "name": {
+        "it": "Sorbetto alcolico",
+        "en": "Alcoholic sorbet",
+        "de": "Alkoholisches Sorbet"
+      },
+      "detail": {
+        "it": "crema di melone e gin · in estate",
+        "en": "melon cream and gin · summer only",
+        "de": "Melonencreme und Gin · im Sommer"
+      },
+      "price": 4,
+      "allergens": "",
+      "featured": false,
+      "confirmed": true
     }
   ]
 }

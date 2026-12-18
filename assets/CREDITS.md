@@ -72,8 +72,8 @@ The first pick for "Una tavolata" (6605273) was dropped because its file metadat
 |---|---|---|---|---|
 | `src/assets/img/provv-sala-tovaglie.jpg` | Regola "Prenota, se puoi" | https://www.pexels.com/photo/cozy-restaurant-interior-with-warm-rustic-lighting-34787904/ | (da verificare) | in use (stand-in) |
 | `src/assets/img/provv-pizza-margherita.jpg` | Strip: Margherita | https://www.pexels.com/photo/pizza-on-a-wooden-table-16890470/ | Rene Strgar (EXIF) | in use (stand-in) |
-| `src/assets/img/provv-pizza-crudo-rucola.jpg` | Strip: la pizza della casa | https://www.pexels.com/photo/delicious-italian-pizza-with-prosciutto-and-arugula-29807155/ | Valeria Boltneva | in use (stand-in) |
-| `src/assets/img/provv-tortelli.jpg` | Cucina: tortelli del giorno | https://www.pexels.com/photo/ravioli-served-in-sauce-with-cream-18674110/ | (da verificare) | in use (stand-in) |
+| `src/assets/img/provv-pizza-crudo-rucola.jpg` | Strip: Torchio, a sorpresa | https://www.pexels.com/photo/delicious-italian-pizza-with-prosciutto-and-arugula-29807155/ | Valeria Boltneva | in use (stand-in) |
+| `src/assets/img/provv-cozze.jpg` | Cucina: cozze e gamberoni alla marinara | https://www.pexels.com/photo/bowl-of-mussels-in-rich-tomato-sauce-39022513/ | (da verificare) | in use (stand-in; replaced the tortelli photo, as tortelli aren't on the official menu) |
 | `src/assets/img/provv-pescatora.jpg` | Cucina: spaghetti alla pescatora | https://www.pexels.com/photo/close-up-shot-of-a-seafood-pasta-13322666/ | (da verificare) | in use (stand-in) |
 | `src/assets/img/provv-fritto.jpg` | Cucina: fritto misto | https://www.pexels.com/photo/tasty-fried-calamari-on-plate-27565825/ | (da verificare) | in use (stand-in) |
 | `src/assets/img/provv-tagliata.jpg` | Cucina: tagliata | https://www.pexels.com/photo/delicious-grilled-steak-with-fresh-salad-34170688/ | (da verificare) | in use (stand-in) |

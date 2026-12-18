@@ -1,4 +1,5 @@
 ---
+// "La cucina": the dishes marked `featured` in menu.json; everything else is in the full PDF.
 import { t, type Lang } from '../i18n/ui';
 import menu from '../data/menu.json';
 import hours from '../data/hours.json';
@@ -7,10 +8,11 @@ import Ph from './Ph.astro';
 import Tbc from './Tbc.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const dishes = menu.kitchen.filter((d) => d.featured);
 // stand-in photos (tagged "foto provvisoria") until the real dishes are photographed
 const shots = [
-  ['Tortelli del giorno', 'provv-tortelli'], ['Spaghetti alla pescatora', 'provv-pescatora'], ['Fritto misto', 'provv-fritto'],
-  ['Tagliata all’aceto balsamico', 'provv-tagliata'], ['Tiramisù', 'provv-tiramisu'],
+  ['Cozze e gamberoni alla marinara', 'provv-cozze'], ['Spaghetti alla pescatora', 'provv-pescatora'], ['Frittura mista', 'provv-fritto'],
+  ['Tagliata di manzo', 'provv-tagliata'], ['Tiramisù', 'provv-tiramisu'],
 ];
 ---
 <section class="section" id="cucina">
@@ -24,15 +26,18 @@ const shots = [
         <h2>{t(lang, 'kitchen.title')}</h2>
       </div>
       <ul class="dishes">
-        {menu.kitchen.map((d) => (
+        {dishes.map((d) => (
           <li>
-            <span class="dname">{d.name[lang]}<Tbc lang={lang} show={!d.confirmed} /></span>
+            <span class="dname">{d.name[lang]}{d.allergens && <span class="alg" aria-label={`${t(lang, 'menu.allergens')}: ${d.allergens.replaceAll('·', ', ')}`}>{d.allergens}</span>}<Tbc lang={lang} show={!d.confirmed} /></span>
             <span class="dish-detail">{d.detail[lang]}</span>
             <span class={`dish-price ${price(d.price, lang) === '€ —' ? 'na' : ''}`}>{price(d.price, lang)}</span>
           </li>
         ))}
       </ul>
-      <p class="eyebrow">{hours.lunch.text[lang]}<Tbc lang={lang} show={!hours.lunch.confirmed} /></p>
+      <div class="kitchen-foot">
+        <a class="arrow" href={menu.pdf} download>{t(lang, 'kitchen.more')}</a>
+        <p class="eyebrow">{hours.lunch.text[lang]}<Tbc lang={lang} show={!hours.lunch.confirmed} /></p>
+      </div>
     </div>
   </div>
 </section>

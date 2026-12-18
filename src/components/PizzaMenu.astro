@@ -1,12 +1,18 @@
 ---
+// Pizzas from the official menu (src/data/menu.json). The tabs come from the menu's own
+// categories; the list opens on the first one so 56 pizzas don't make one endless column.
 import { fill, t, type Lang } from '../i18n/ui';
 import menu from '../data/menu.json';
 import { price } from '../lib/contact';
 import Tbc from './Tbc.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const tabs = [{ f: 'all', label: t(lang, 'menu.all') }, ...menu.categories.map((c) => ({ f: c.id, label: c.label[lang] })), { f: 'gf', label: t(lang, 'menu.gf') }];
+const first = menu.categories[0].id;
+const tabs = [...menu.categories.map((c) => ({ f: c.id, label: c.label[lang] })), { f: 'all', label: t(lang, 'menu.all') }];
 const count = (n: number) => (n === 1 ? t(lang, 'menu.count1') : fill(t(lang, 'menu.count'), { n }));
+const shown = menu.pizzas.filter((p) => p.category === first).length;
+const legend = t(lang, 'menu.legend') as readonly string[];
+const ex = menu.extras;
 ---
 <section class="section menu-sec" id="pizze" data-count-one={t(lang, 'menu.count1')} data-count-many={t(lang, 'menu.count')}>
   <div class="sec-head">
@@ -15,7 +21,7 @@ const count = (n: number) => (n === 1 ? t(lang, 'menu.count1') : fill(t(lang, 'm
   </div>
 
   <div class="tabs" role="group" aria-label={t(lang, 'menu.filter')}>
-    {tabs.map((tb, i) => <button type="button" class="tab" aria-pressed={i === 0 ? 'true' : 'false'} data-f={tb.f}>{tb.label}</button>)}
+    {tabs.map((tb) => <button type="button" class="tab" aria-pressed={tb.f === first ? 'true' : 'false'} data-f={tb.f}>{tb.label}</button>)}
   </div>
 
   <div class="pizzas">
@@ -24,19 +30,24 @@ const count = (n: number) => (n === 1 ? t(lang, 'menu.count1') : fill(t(lang, 'm
     </div>
     <ul class="pz-list">
       {menu.pizzas.map((p) => (
-        <li class="pz" data-c={p.category} data-gf={p.glutenFree ? '1' : '0'}>
-          <span class="name" translate="no">{p.name}{p.glutenFree && <abbr class="badge" title={t(lang, 'menu.gfBadgeLabel')}>{t(lang, 'menu.gfBadge')}</abbr>}</span>
-          <span class="ing">{p.ingredients[lang]}</span>
+        <li class="pz" data-c={p.category} hidden={p.category !== first}>
+          <span class="name" translate="no">{p.name}</span>
+          <span class="ing">{p.ingredients[lang]}{p.allergens && <span class="alg" aria-label={`${t(lang, 'menu.allergens')}: ${p.allergens.replaceAll('·', ', ')}`}>{p.allergens}</span>}<Tbc lang={lang} show={!p.confirmed} /></span>
           <span class={`num ${price(p.price, lang) === '€ —' ? 'na' : ''}`}>{price(p.price, lang)}</span>
         </li>
       ))}
     </ul>
   </div>
-  <p class="sr-only" role="status" data-menu-count>{count(menu.pizzas.length)}</p>
+  <noscript><style>.pz-list .pz[hidden] { display: grid !important; }</style></noscript>
+  <p class="sr-only" role="status" data-menu-count>{count(shown)}</p>
 
   <div class="list-foot">
-    <p class="eyebrow">{menu.note[lang]}<Tbc lang={lang} show={!menu.confirmed} /></p>
-    <a href={`/menu/al-torchio-menu-${lang}.pdf`} class="arrow" download>{t(lang, 'menu.pdf')}</a>
+    <p class="eyebrow">{t(lang, 'menu.cover')} {price(ex.cover, lang)} · {t(lang, 'menu.takeaway')} {price(ex.takeaway, lang)} · {t(lang, 'menu.toppings')} {price(ex.toppingsFrom, lang)}–{price(ex.toppingsTo, lang).replace('€ ', '')}</p>
+    <a href={menu.pdf} class="arrow" download>{t(lang, 'menu.pdf')}</a>
   </div>
-  <p class="menu-note">{menu.glutenFreeNote[lang]}<Tbc lang={lang} show={!menu.glutenFreeNote.confirmed} /></p>
+  <div class="menu-notes">
+    <p>{menu.frozenNote[lang]}</p>
+    <p><span class="menu-notes-h">{t(lang, 'menu.allergens')}</span> {legend.map((a, i) => <><span class="lg"><b>{i + 1}</b> {a}</span>{' '}</>)}<Tbc lang={lang} show={!menu.allergenLegendConfirmed} /></p>
+    <p>{t(lang, 'menu.ask')}</p>
+  </div>
 </section>

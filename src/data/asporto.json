@@ -1,42 +1,65 @@
 {
-  "confirmed": false,
-  "pickupFrom": "",
-  "boxFee": "",
+  "confirmed": true,
+  "boxFee": "0,50 €",
   "note": {
-    "it": "Ritiro dalle [orario] · supplemento cartone [importo]",
-    "en": "Pick-up from [time] · box charge [amount]",
-    "de": "Abholung ab [Uhrzeit] · Kartonzuschlag [Betrag]"
+    "it": "Supplemento asporto € 0,50",
+    "en": "Takeaway charge € 0.50",
+    "de": "Zuschlag zum Mitnehmen € 0,50"
   },
   "steps": [
     {
       "action": "call",
-      "title": { "it": "Chiama o scrivi", "en": "Call or message", "de": "Anrufen oder schreiben" },
+      "title": {
+        "it": "Chiama o scrivi",
+        "en": "Call or message",
+        "de": "Anrufen oder schreiben"
+      },
       "text": {
         "it": "Dicci le pizze e un nome, al telefono o su WhatsApp.",
         "en": "Tell us the pizzas and a name, by phone or on WhatsApp.",
         "de": "Sagt uns die Pizzen und einen Namen, per Telefon oder WhatsApp."
       },
-      "kind": { "it": "Ordine", "en": "Order", "de": "Bestellung" }
+      "kind": {
+        "it": "Ordine",
+        "en": "Order",
+        "de": "Bestellung"
+      }
     },
     {
       "action": "whatsapp",
-      "title": { "it": "Scegli l'orario", "en": "Pick a time", "de": "Uhrzeit ausmachen" },
+      "title": {
+        "it": "Scegli l'orario",
+        "en": "Pick a time",
+        "de": "Uhrzeit ausmachen"
+      },
       "text": {
         "it": "Ti diamo un orario di ritiro. Il sabato sera conviene chiamare presto.",
         "en": "We give you a pick-up time. On Saturday evenings it pays to call early.",
         "de": "Wir nennen euch eine Abholzeit. Samstagabends lieber früh anrufen."
       },
-      "kind": { "it": "Orario", "en": "Time", "de": "Uhrzeit" }
+      "kind": {
+        "it": "Orario",
+        "en": "Time",
+        "de": "Uhrzeit"
+      }
     },
     {
       "action": "map",
-      "title": { "it": "Passa a prenderle", "en": "Come and collect", "de": "Abholen" },
+      "title": {
+        "it": "Passa a prenderle",
+        "en": "Come and collect",
+        "de": "Abholen"
+      },
       "text": {
         "it": "Via G. Marconi 11, Strigno. Calde, nel cartone, pronte per il viaggio.",
         "en": "Via G. Marconi 11, Strigno. Hot, boxed and ready for the road.",
         "de": "Via G. Marconi 11, Strigno. Heiß, im Karton, bereit für die Fahrt."
       },
-      "kind": { "it": "Ritiro", "en": "Pick-up", "de": "Abholung" }
+      "kind": {
+        "it": "Ritiro",
+        "en": "Pick-up",
+        "de": "Abholung"
+      }
     }
   ]
 }

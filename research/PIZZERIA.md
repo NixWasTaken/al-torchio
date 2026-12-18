@@ -103,6 +103,25 @@ just be missing it. **Ask.**
 | Price | Sluurpy "10–20 €" vs. earlier estimate "25–40 € with drinks"; reviews: "prezzi corretti", "davvero economici", "nella norma" | ✅ fair / mid |
 | Menu or PDF | none online | ⛔ **ask** |
 
+## 6b. Official menu (received 18 Dec 2026)
+
+19-page trilingual PDF (IT/EN/DE), now the source of `src/data/menu.json`:
+56 pizzas (17 classiche, 23 speciali, 6 bianche, 10 gourmet, prices € 6–14),
+a kitchen menu (antipasti, primi, secondi, insalate, contorni, dolci), drinks.
+Cover charge € 1,50 · takeaway € 0,50 · extra toppings € 0,50–3.
+House pizza "Torchio, a sorpresa" (€ 10); "Pizza fritta" confirmed.
+**Not on the menu:** gluten-free options, tortelli del giorno, vongole, a lunch
+menù del giorno. The menu's cover shows the brand: a handwritten "alTorchio"
+logo, tagline "good food | good mood", olive green with contour lines.
+
+Inconsistencies in the menu itself (flagged on the site with [DA CONFERMARE]):
+- Come al mare: allergens 7·8·9 lack 1 (gluten) and 2 (crustaceans, mazzancolle);
+  its EN/DE text is printed under Screanzata.
+- Bassanese: egg appears only in the EN/DE text, and allergen 3 (eggs) is missing.
+- Cocktail di gamberi (3·4) and Cozze e gamberoni (4·14): shrimp/prawns are
+  crustaceans (2), which isn't listed.
+- No allergen legend is printed; the site uses the standard EU 1–14 numbering.
+
 ## 7. What reviewers keep praising
 
 1. **Warm, kind people.** By far the most common theme ("accoglienza", "gentilissimi",

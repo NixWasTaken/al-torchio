@@ -58,7 +58,7 @@ const PAGES = ['/', '/en/', '/de/', '/privacy/', '/cookie/', '/crediti/', '/en/p
   const ext = [...external];
   ok('tel: links use the international number', ext.filter((h) => h.startsWith('tel:')).every((h) => /^tel:\+39\d{9,10}$/.test(h)), ext.filter((h) => h.startsWith('tel:')).join(' '));
   fs.writeFileSync(path.join(OUT, 'external-links.txt'), ext.sort().join('\n'));
-  for (const f of ['/sitemap-index.xml', '/sitemap-0.xml', '/robots.txt', '/menu/al-torchio-menu-it.pdf', '/menu/al-torchio-menu-en.pdf', '/menu/al-torchio-menu-de.pdf', '/map/strigno.svg', '/video/hero-1280.mp4', '/video/hero-540x960.webm', '/admin/', '/og/og-it.jpg', '/favicon.svg', '/apple-touch-icon.png']) {
+  for (const f of ['/sitemap-index.xml', '/sitemap-0.xml', '/robots.txt', '/menu/menu-al-torchio.pdf', '/map/strigno.svg', '/video/hero-1280.mp4', '/video/hero-540x960.webm', '/admin/', '/og/og-it.jpg', '/favicon.svg', '/apple-touch-icon.png']) {
     const r = await ctx.request.get(BASE + f);
     ok(`asset ${f} → ${r.status()}`, r.status() === 200);
   }
@@ -70,9 +70,9 @@ const PAGES = ['/', '/en/', '/de/', '/privacy/', '/cookie/', '/crediti/', '/en/p
     await page.evaluate(() => sessionStorage.setItem('torchio-intro', '1'));
     await page.goto(BASE + '/#pizze', { waitUntil: 'load' });
     await page.waitForTimeout(600);
-    const expected = { all: menu.pizzas.length, gf: menu.pizzas.filter((p) => p.glutenFree).length };
+    const expected = { all: menu.pizzas.length };
     menu.categories.forEach((c) => (expected[c.id] = menu.pizzas.filter((p) => p.category === c.id).length));
-    for (const f of [...menu.categories.map((c) => c.id), 'gf', 'all']) {
+    for (const f of [...menu.categories.map((c) => c.id), 'all', menu.categories[0].id]) {
       await page.click(`.tab[data-f="${f}"]`);
       await page.waitForTimeout(1400);   // fade-out 170 ms + 35 ms stagger per row + 420 ms
       const s = await page.evaluate((f) => ({
@@ -144,6 +144,13 @@ const PAGES = ['/', '/en/', '/de/', '/privacy/', '/cookie/', '/crediti/', '/en/p
   {
     const c2 = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const page = await c2.newPage();
+    await page.goto(BASE + '/', { waitUntil: 'load' });
+    await page.waitForSelector('.loader', { state: 'detached', timeout: 6000 }).catch(() => {});
+    for (const pth of ['/', '/en/', '/de/', '/privacy/']) {
+      await page.goto(BASE + pth, { waitUntil: 'load' }); await page.waitForTimeout(400);
+      const o = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, vw: innerWidth, vh: innerHeight }));
+      ok(`no horizontal overflow at 390px on ${pth}`, o.sw <= 390 && o.vw === 390 && o.vh === 844, JSON.stringify(o));
+    }
     await page.goto(BASE + '/', { waitUntil: 'load' });
     await page.waitForSelector('.loader', { state: 'detached', timeout: 6000 }).catch(() => {});
     await page.tap('.nav .menu-btn');

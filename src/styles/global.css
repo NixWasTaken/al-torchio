@@ -321,11 +321,18 @@ body.loading .call-pill { opacity: 0; }
 .pz .ing { color: var(--ink); }
 .pz .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pz .num.na { color: var(--muted); }
-.badge { display: inline-block; vertical-align: .3em; margin-left: .5em; font: 500 9.5px/1 var(--sans); letter-spacing: .06em; padding: 3px 6px 2px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+.alg { margin-left: .7em; font: 400 11px/1 var(--sans); letter-spacing: .04em; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dname .alg { vertical-align: .2em; }
 .pz-empty { padding: 28px 0; color: var(--muted); border-bottom: 1px solid var(--line); }
 .list-foot { display: flex; justify-content: space-between; align-items: baseline; margin-top: 24px; flex-wrap: wrap; gap: 12px; }
 .list-foot a:hover { opacity: .6; }
-.menu-note { margin-top: 18px; color: var(--muted); max-width: 70ch; }
+.menu-notes { margin-top: 20px; display: grid; gap: 8px; max-width: 92ch; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.menu-notes-h { font-weight: 500; color: var(--ink); margin-right: .3em; }
+.menu-notes > * { min-width: 0; }
+.menu-notes .lg { white-space: nowrap; margin-right: .5em; }
+.menu-notes .lg b { font-weight: 500; color: var(--ink); }
+.kitchen-foot { display: grid; gap: 14px; }
+.kitchen-foot a:hover { opacity: .6; }
 
 
 /* ---------- Kitchen ---------- */

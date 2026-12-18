@@ -25,7 +25,7 @@ export function initMenuFilter() {
   if ('ResizeObserver' in window) new ResizeObserver(place).observe(bar);
   (document as any).fonts?.ready?.then(place);
 
-  const matches = (f: string, r: HTMLElement) => f === 'all' || (f === 'gf' ? r.dataset.gf === '1' : r.dataset.c === f);
+  const matches = (f: string, r: HTMLElement) => f === 'all' || r.dataset.c === f;
   const announce = (n: number) => {
     if (!counter) return;
     counter.textContent = n === 1 ? sec.dataset.countOne! : sec.dataset.countMany!.replace('{n}', String(n));
@@ -50,6 +50,7 @@ export function initMenuFilter() {
     list.style.overflow = 'hidden';
     list.animate([{ height: before + 'px' }, { height: after + 'px' }], { duration: 380, easing: EASE })
       .finished.then(() => { if (me === run) list.style.overflow = ''; }, () => {});
-    show.forEach((r, i) => r.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: i * 35, easing: EASE, fill: 'backwards' }));
+    // stagger the first rows only, so a long category still settles in about a second
+    show.forEach((r, i) => r.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: Math.min(i, 12) * 35, easing: EASE, fill: 'backwards' }));
   }));
 }

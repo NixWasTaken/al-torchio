@@ -21,74 +21,59 @@ collections:
         file: src/data/menu.json
         format: json
         fields:
-          - { name: confirmed, label: "Menu confermato (toglie [DA CONFERMARE])", widget: boolean, default: false }
-          - name: note
-            label: Nota sotto il menu
+          - { name: confirmed, label: "Menu confermato", widget: boolean, default: true }
+          - { name: source, label: Fonte, widget: hidden }
+          - { name: pdf, label: "Menu completo in PDF (caricare la nuova versione quando cambia)", widget: file, media_folder: /public/menu, public_folder: /menu }
+          - name: extras
+            label: Coperto, asporto, aggiunte (€)
             widget: object
             fields:
-              - { name: it, label: Italiano, widget: string }
-              - { name: en, label: English, widget: string }
-              - { name: de, label: Deutsch, widget: string }
-          - name: glutenFreeNote
-            label: Nota senza glutine
-            widget: object
-            fields:
-              - { name: confirmed, label: Confermato, widget: boolean, default: false }
-              - { name: it, label: Italiano, widget: string }
-              - { name: en, label: English, widget: string }
-              - { name: de, label: Deutsch, widget: string }
+              - { name: cover, label: Coperto, widget: number, value_type: float, step: 0.5 }
+              - { name: takeaway, label: Asporto (a pizza), widget: number, value_type: float, step: 0.5 }
+              - { name: toppingsFrom, label: Aggiunte da, widget: number, value_type: float, step: 0.5 }
+              - { name: toppingsTo, label: Aggiunte fino a, widget: number, value_type: float, step: 0.5 }
+          - { name: frozenNote, label: "Nota prodotti abbattuti/congelati (*)", widget: object, fields: [{ name: it, label: Italiano, widget: text }, { name: en, label: English, widget: text }, { name: de, label: Deutsch, widget: text }] }
+          - { name: allergenLegendConfirmed, label: "Legenda allergeni (numerazione UE 1–14) confermata", widget: boolean, default: false }
           - name: categories
-            label: Categorie (schede del filtro)
+            label: Categorie di pizze (schede del filtro)
             widget: list
             summary: "{{fields.label.it}}"
             fields:
               - { name: id, label: "Codice (minuscolo, senza spazi)", widget: string }
-              - name: label
-                label: Nome
-                widget: object
-                fields:
-                  - { name: it, label: Italiano, widget: string }
-                  - { name: en, label: English, widget: string }
-                  - { name: de, label: Deutsch, widget: string }
+              - { name: label, label: Nome, widget: object, fields: [{ name: it, label: Italiano, widget: string }, { name: en, label: English, widget: string }, { name: de, label: Deutsch, widget: string }] }
           - name: pizzas
             label: Pizze
             widget: list
             summary: "{{fields.name}} · {{fields.price}} €"
             fields:
               - { name: name, label: Nome, widget: string }
-              - { name: category, label: "Categoria (codice)", widget: select, options: [classiche, speciali, bianche] }
-              - { name: glutenFree, label: Disponibile senza glutine, widget: boolean, default: false }
-              - { name: price, label: "Prezzo (€, es. 8.5)", widget: number, value_type: float, min: 0, step: 0.5, required: false }
-              - { name: confirmed, label: Confermata, widget: boolean, default: false }
-              - { name: source, label: Fonte, widget: hidden, default: "titolare" }
-              - name: ingredients
-                label: Ingredienti
-                widget: object
-                fields:
-                  - { name: it, label: Italiano, widget: string }
-                  - { name: en, label: English, widget: string }
-                  - { name: de, label: Deutsch, widget: string }
+              - { name: category, label: "Categoria (codice)", widget: select, options: [classiche, speciali, bianche, gourmet] }
+              - { name: price, label: "Prezzo (€, es. 8.5)", widget: number, value_type: float, min: 0, step: 0.5 }
+              - { name: allergens, label: "Allergeni (es. 1·7)", widget: string, required: false }
+              - { name: ingredients, label: Ingredienti, widget: object, fields: [{ name: it, label: Italiano, widget: string }, { name: en, label: English, widget: string }, { name: de, label: Deutsch, widget: string }] }
+              - { name: confirmed, label: Confermata, widget: boolean, default: true }
+              - { name: note, label: Nota interna, widget: text, required: false }
+          - name: courses
+            label: Portate della cucina
+            widget: list
+            allow_add: false
+            summary: "{{fields.label.it}}"
+            fields:
+              - { name: id, label: Codice, widget: string }
+              - { name: label, label: Nome, widget: object, fields: [{ name: it, label: Italiano, widget: string }, { name: en, label: English, widget: string }, { name: de, label: Deutsch, widget: string }] }
           - name: kitchen
             label: La cucina (piatti)
             widget: list
-            summary: "{{fields.name.it}}"
+            summary: "{{fields.name.it}} · {{fields.price}} €"
             fields:
-              - name: name
-                label: Piatto
-                widget: object
-                fields:
-                  - { name: it, label: Italiano, widget: string }
-                  - { name: en, label: English, widget: string }
-                  - { name: de, label: Deutsch, widget: string }
-              - name: detail
-                label: Dettaglio
-                widget: object
-                fields:
-                  - { name: it, label: Italiano, widget: string }
-                  - { name: en, label: English, widget: string }
-                  - { name: de, label: Deutsch, widget: string }
-              - { name: price, label: "Prezzo (€)", widget: number, value_type: float, min: 0, step: 0.5, required: false }
-              - { name: confirmed, label: Confermato, widget: boolean, default: false }
+              - { name: course, label: Portata, widget: select, options: [antipasti, primi, secondi, insalate, contorni, dolci] }
+              - { name: name, label: Piatto, widget: object, fields: [{ name: it, label: Italiano, widget: string }, { name: en, label: English, widget: string }, { name: de, label: Deutsch, widget: string }] }
+              - { name: detail, label: Dettaglio, widget: object, fields: [{ name: it, label: Italiano, widget: string }, { name: en, label: English, widget: string }, { name: de, label: Deutsch, widget: string }] }
+              - { name: price, label: "Prezzo (€)", widget: number, value_type: float, min: 0, step: 0.5 }
+              - { name: allergens, label: "Allergeni (es. 1·7)", widget: string, required: false }
+              - { name: featured, label: "Mostra sul sito (sezione La cucina)", widget: boolean, default: false }
+              - { name: confirmed, label: Confermato, widget: boolean, default: true }
+              - { name: note, label: Nota interna, widget: text, required: false }
 
       # ------------------------------------------------------------------ ORARI
       - name: orari
@@ -142,7 +127,6 @@ collections:
         format: json
         fields:
           - { name: confirmed, label: Confermato, widget: boolean, default: false }
-          - { name: pickupFrom, label: "Ritiro dalle (HH:MM)", widget: string, required: false }
           - { name: boxFee, label: "Supplemento cartone (es. 0,50 €)", widget: string, required: false }
           - name: note
             label: Nota

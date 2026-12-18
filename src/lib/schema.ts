@@ -1,5 +1,6 @@
 import site from '../data/site.json';
 import hours from '../data/hours.json';
+import menu from '../data/menu.json';
 import { toSchema, type Hours } from './hours';
 import { PAGES, t, type Lang } from '../i18n/ui';
 
@@ -21,7 +22,7 @@ export function restaurantLd(lang: Lang, base: URL) {
     priceRange: '€€',
     servesCuisine: ['Pizza', 'Italian', 'Trentino'],
     acceptsReservations: true,
-    hasMenu: new URL(`/menu/al-torchio-menu-${lang}.pdf`, base).href,
+    hasMenu: new URL(menu.pdf, base).href,
     address: {
       '@type': 'PostalAddress',
       streetAddress: site.address.street,

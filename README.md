@@ -57,8 +57,9 @@ Photo slots that must be real show a marked placeholder until a photo is added.
 `/admin` runs [Decap CMS](https://decapcms.org) in Italian, with forms for the
 menu, hours and closures, takeaway, contacts, P.IVA and the stats. Saving
 commits to the repository, and Netlify rebuilds the site in about a minute.
-The menu PDF (`/menu/al-torchio-menu-{it,en,de}.pdf`) is regenerated from
-`menu.json` on every build.
+The downloadable menu is the restaurant's own PDF (`public/menu/menu-al-torchio.pdf`,
+compressed from 9.7 MB to 2 MB with Ghostscript). When the menu changes, upload the
+new PDF in `/admin` → Menu, and update prices there too: the web menu reads `menu.json`.
 
 Setup on Netlify (once): connect the Git repository, enable **Identity** with
 registration "Invite only", enable **Git Gateway**, then invite the owner's e-mail.
