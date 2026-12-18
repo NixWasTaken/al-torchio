@@ -1,0 +1,96 @@
+---
+import { LANGS, PAGES, t, type Lang, type PageKey } from '../i18n/ui';
+import site from '../data/site.json';
+import hours from '../data/hours.json';
+import map from '../data/map.json';
+import { bookHref, hasWhatsapp, tel } from '../lib/contact';
+import Tbc from './Tbc.astro';
+interface Props { lang: Lang; page?: PageKey }
+const { lang, page = 'home' } = Astro.props;
+const days = t(lang, 'days') as readonly string[];
+const a = site.address;
+const statusStrings = {
+  open: t(lang, 'status.open'), closes: t(lang, 'status.closes'), closed: t(lang, 'status.closed'),
+  opensToday: t(lang, 'status.opensToday'), opensTomorrow: t(lang, 'status.opensTomorrow'), opensOn: t(lang, 'status.opensOn'),
+  today: t(lang, 'visit.today'), days: t(lang, 'daysShort'),
+};
+const langNames: Record<Lang, string> = { it: 'Italiano', en: 'English', de: 'Deutsch' };
+const year = new Date().getFullYear();
+---
+<footer class="site-foot theme-dark" id="dove-siamo">
+  <div class="foot-visit">
+    <div class="foot-visit-head">
+      <p class="eyebrow">{t(lang, 'visit.eyebrow')}</p>
+      <h2>{t(lang, 'visit.title')}</h2>
+    </div>
+    <div class="visit-info">
+      <div>
+        <h3 class="eyebrow">{t(lang, 'visit.address')}</h3>
+        <p class="big">{a.streetShort}<br />{a.postalCode} {a.locality}</p>
+        <p style="color:var(--muted);margin-top:6px">{a.municipality} ({a.province}) · Valsugana</p>
+        <a class="small-link arrow" href={site.mapsUrl} target="_blank" rel="noopener">{t(lang, 'visit.openMaps')}</a>
+      </div>
+      <div>
+        <h3 class="eyebrow">{t(lang, 'visit.contact')}</h3>
+        <p class="big"><a href={tel}>{site.phone.display}</a><Tbc lang={lang} show={!site.phone.confirmed} /><br /><a href={site.instagram.url} target="_blank" rel="noopener">@{site.instagram.handle}</a></p>
+        {hasWhatsapp && <a class="small-link arrow" href={bookHref(lang)}>WhatsApp</a>}
+      </div>
+      <div>
+        <h3 class="eyebrow">{t(lang, 'visit.hours')}</h3>
+        <p class="status" data-status aria-live="polite"><span class="dot" aria-hidden="true"></span><span data-status-text></span></p>
+        <ul class="hours">
+          {hours.days.map((d, i) => (
+            <li data-day={i} data-today={t(lang, 'visit.today')}>
+              <span>{days[i]}</span>
+              <span>{d.closed || !d.slots.length ? t(lang, 'visit.closed') : d.slots.map((s) => `${s.from} – ${s.to}`).join(' · ')}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="lunch-note">{hours.lunch.text[lang]}<Tbc lang={lang} show={!hours.lunch.confirmed} /></p>
+        <Tbc lang={lang} show={!hours.confirmed} block />
+      </div>
+    </div>
+  </div>
+
+  <div class="map-card">
+    <a class="map-link" href={site.mapsUrl} target="_blank" rel="noopener">
+    <div class="map-frame">
+      <div class="map-canvas">
+        <img src="/map/strigno.svg" alt={t(lang, 'visit.mapAlt')} width="1200" height="640" loading="lazy" decoding="async" />
+        {map.labels.map((l) => <span class="map-label" style={`left:${l.x}%;top:${l.y}%`} aria-hidden="true">{l.name}</span>)}
+        <span class="map-label street" style="left:58.5%;top:30%" aria-hidden="true">Via G. Marconi</span>
+        <span class="map-pin" style={`left:${map.pin.x}%;top:${map.pin.y}%`} aria-hidden="true"><span class="p"></span><span class="t" translate="no">Al Torchio</span></span>
+      </div>
+      <span class="map-cta arrow">{t(lang, 'visit.openMaps')}</span>
+    </div>
+    </a>
+    <span class="map-attr">{map.attribution}</span>
+  </div>
+
+  <div class="foot-grid">
+    <ul>
+      <li class="eyebrow" style="margin-bottom:8px">{t(lang, 'foot.menu')}</li>
+      <li><a href={`${PAGES.home[lang]}#pizze`}>{t(lang, 'nav.pizze')}</a></li>
+      <li><a href={`${PAGES.home[lang]}#cucina`}>{t(lang, 'nav.cucina')}</a></li>
+      <li><a href={`${PAGES.home[lang]}#asporto`}>{t(lang, 'nav.asporto')}</a></li>
+    </ul>
+    <ul>
+      <li class="eyebrow" style="margin-bottom:8px">{t(lang, 'foot.follow')}</li>
+      <li><a href={site.instagram.url} target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href={site.mapsUrl} target="_blank" rel="noopener">Google Maps</a></li>
+    </ul>
+    <ul>
+      <li class="eyebrow" style="margin-bottom:8px">{t(lang, 'foot.lang')}</li>
+      {LANGS.map((l) => <li><a href={PAGES[page][l]} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{langNames[l]}</a></li>)}
+    </ul>
+  </div>
+
+  <div class="foot-mark" aria-hidden="true" translate="no"><span>Al Torchio</span></div>
+  <div class="foot-base">
+    <span>© {year} {site.name} · {t(lang, 'foot.vat')} {site.company.vat || '—'}<Tbc lang={lang} show={!site.company.confirmed} /></span>
+    <span><a href={PAGES.privacy[lang]}>{t(lang, 'foot.privacy')}</a> · <a href={PAGES.cookie[lang]}>{t(lang, 'foot.cookie')}</a> · <a href={PAGES.credits[lang]}>{t(lang, 'foot.credits')}</a></span>
+    <span>{t(lang, 'foot.bye')}</span>
+  </div>
+  <script type="application/json" id="hours-data" set:html={JSON.stringify(hours)} />
+  <script type="application/json" id="status-strings" set:html={JSON.stringify(statusStrings)} />
+</footer>

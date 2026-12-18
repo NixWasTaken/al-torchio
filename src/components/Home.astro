@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Loader from './Loader.astro';
+import Hero from './Hero.astro';
+import Chrome from './Chrome.astro';
+import HouseRules from './HouseRules.astro';
+import Quote from './Quote.astro';
+import Strip from './Strip.astro';
+import PizzaMenu from './PizzaMenu.astro';
+import Kitchen from './Kitchen.astro';
+import Place from './Place.astro';
+import Asporto from './Asporto.astro';
+import Visit from './Visit.astro';
+import { restaurantLd } from '../lib/schema';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ld = restaurantLd(lang, Astro.site ?? new URL('https://altorchio-strigno.netlify.app'));
+---
+<Base lang={lang} page="home" jsonLd={ld} intro>
+  <Loader />
+  <Hero lang={lang} />
+  <Chrome lang={lang} />
+  <main id="main" tabindex="-1">
+    <HouseRules lang={lang} />
+    <Quote lang={lang} />
+    <Strip lang={lang} />
+    <PizzaMenu lang={lang} />
+    <Kitchen lang={lang} />
+    <Place lang={lang} />
+    <Asporto lang={lang} />
+  </main>
+  <Visit lang={lang} />
+</Base>

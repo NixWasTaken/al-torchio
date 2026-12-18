@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../i18n/ui';
+---
+<Base lang="it" page="home" title="404 · Al Torchio" noindex>
+  <main id="main" class="legal theme-dark" style="background:var(--bg);color:var(--ink);display:grid;align-content:center">
+    <p class="eyebrow" style="margin-bottom:24px">404</p>
+    <h1>{t('it', '404.title')}</h1>
+    <p style="max-width:40ch;margin-bottom:32px">{t('it', '404.text')}</p>
+    <p><a class="btn" href="/">{t('it', '404.back')}</a> &nbsp; <a class="arrow" href="/en/">English</a> &nbsp; <a class="arrow" href="/de/">Deutsch</a></p>
+  </main>
+</Base>

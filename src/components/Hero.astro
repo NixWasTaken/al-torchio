@@ -1,0 +1,83 @@
+---
+import { getImage } from 'astro:assets';
+import { t, type Lang } from '../i18n/ui';
+import { image } from '../lib/images';
+import { bookHref, tel } from '../lib/contact';
+import site from '../data/site.json';
+import LangSwitch from './LangSwitch.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+// Poster = the LCP image. Art-directed: a 9:16 crop on portrait screens, 16:9 elsewhere.
+const land = image('hero-poster');
+const port = image('hero-poster-portrait');
+const [la, lw, lj, pa, pw] = await Promise.all([
+  getImage({ src: land, format: 'avif', width: 1280, quality: 60 }),
+  getImage({ src: land, format: 'webp', width: 1280, quality: 70 }),
+  getImage({ src: land, format: 'jpg', width: 1280, quality: 72 }),
+  getImage({ src: port, format: 'avif', width: 540, quality: 60 }),
+  getImage({ src: port, format: 'webp', width: 540, quality: 70 }),
+]);
+const a = site.address;
+---
+<div class="hero-pin">
+  <header class="hero theme-dark" id="top">
+    <div class="hero-media">
+      <picture>
+        <source media="(max-aspect-ratio: 3/4)" type="image/avif" srcset={pa.src} />
+        <source media="(max-aspect-ratio: 3/4)" type="image/webp" srcset={pw.src} />
+        <source type="image/avif" srcset={la.src} />
+        <source type="image/webp" srcset={lw.src} />
+        <img src={lj.src} width="1280" height="720" alt="" fetchpriority="high" decoding="async" />
+      </picture>
+      <video
+        class="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+        data-land-webm="/video/hero-1280.webm" data-land-mp4="/video/hero-1280.mp4"
+        data-port-webm="/video/hero-540x960.webm" data-port-mp4="/video/hero-540x960.mp4"
+      ></video>
+    </div>
+    <div class="hero-shade"></div>
+
+    <nav class="nav" aria-label={t(lang, 'nav.main')}>
+      <a href="#top" class="hide-sm-no">Al Torchio</a>
+      <a href="#top" class="mark"><span aria-hidden="true">at</span><span class="sr-only">{t(lang, 'nav.home')}</span></a>
+      <ul class="hide-sm">
+        <li><a href="#pizze">{t(lang, 'nav.pizze')}</a></li>
+        <li><a href="#cucina">{t(lang, 'nav.cucina')}</a></li>
+        <li><a href="#locale">{t(lang, 'nav.locale')}</a></li>
+      </ul>
+      <ul class="hide-sm">
+        <li><a href="#asporto">{t(lang, 'nav.asporto')}</a></li>
+        <li><a href="#dove-siamo">{t(lang, 'nav.dove')}</a></li>
+      </ul>
+      <div class="nav-end">
+        <LangSwitch lang={lang} page="home" />
+        <a href={tel} class="hide-sm">{t(lang, 'nav.call')}</a>
+        <a href={bookHref(lang)} class="hide-sm">{t(lang, 'nav.book')}</a>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobile-menu">{t(lang, 'nav.menu')}</button>
+      </div>
+    </nav>
+
+    <div class="hero-mid">
+      <p class="tag" set:html={t(lang, 'hero.tag')} />
+      <p class="addr-sm eyebrow">{a.streetShort} · {a.locality}</p>
+      <p class="statement">{t(lang, 'hero.statement')}</p>
+      <a href="#pizze" class="right arrow">{t(lang, 'hero.link')}</a>
+    </div>
+
+    <h1 class="wordmark">
+      <span class="sr-only">Al Torchio · {t(lang, 'hero.tag').replace('<br>', ' ')}</span>
+      <span class="line" aria-hidden="true" translate="no">Al Torchio</span>
+    </h1>
+
+    <div class="hero-foot">
+      <p class="hero-address">{a.streetShort} · {a.locality}</p>
+      <a class="scroll-cue" href="#regole" aria-label={t(lang, 'hero.scrollLabel')}>
+        <span>{t(lang, 'hero.scroll')}</span>
+        <svg viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1v15M1.5 10.5 7 16l5.5-5.5" /></svg>
+      </a>
+      <span></span>
+    </div>
+  </header>
+</div>

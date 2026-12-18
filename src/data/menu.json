@@ -1,0 +1,149 @@
+{
+  "confirmed": false,
+  "note": {
+    "it": "Menu d'esempio: nomi, ingredienti e prezzi in attesa del menu ufficiale.",
+    "en": "Sample menu: names, ingredients and prices pending the official menu.",
+    "de": "Beispielkarte: Namen, Zutaten und Preise folgen mit der offiziellen Karte."
+  },
+  "glutenFreeNote": {
+    "confirmed": false,
+    "it": "Base senza glutine su richiesta.",
+    "en": "Gluten-free base on request.",
+    "de": "Glutenfreier Boden auf Anfrage."
+  },
+  "categories": [
+    { "id": "classiche", "label": { "it": "Classiche", "en": "Classics", "de": "Klassiker" } },
+    { "id": "speciali", "label": { "it": "Speciali", "en": "Specials", "de": "Spezialitäten" } },
+    { "id": "bianche", "label": { "it": "Bianche", "en": "White", "de": "Weiße Pizzen" } }
+  ],
+  "pizzas": [
+    {
+      "name": "Marinara",
+      "category": "classiche",
+      "glutenFree": true,
+      "price": null,
+      "confirmed": false,
+      "source": "esempio",
+      "ingredients": { "it": "pomodoro, aglio, origano, olio extravergine", "en": "tomato, garlic, oregano, extra virgin olive oil", "de": "Tomate, Knoblauch, Oregano, natives Olivenöl extra" }
+    },
+    {
+      "name": "Margherita",
+      "category": "classiche",
+      "glutenFree": true,
+      "price": null,
+      "confirmed": false,
+      "source": "segnalata dai clienti",
+      "ingredients": { "it": "pomodoro, mozzarella, basilico", "en": "tomato, mozzarella, basil", "de": "Tomate, Mozzarella, Basilikum" }
+    },
+    {
+      "name": "Diavola",
+      "category": "classiche",
+      "glutenFree": true,
+      "price": null,
+      "confirmed": false,
+      "source": "esempio",
+      "ingredients": { "it": "pomodoro, mozzarella, salame piccante", "en": "tomato, mozzarella, spicy salami", "de": "Tomate, Mozzarella, scharfe Salami" }
+    },
+    {
+      "name": "Prosciutto e funghi",
+      "category": "classiche",
+      "glutenFree": false,
+      "price": null,
+      "confirmed": false,
+      "source": "esempio",
+      "ingredients": { "it": "pomodoro, mozzarella, prosciutto cotto, funghi", "en": "tomato, mozzarella, cooked ham, mushrooms", "de": "Tomate, Mozzarella, Kochschinken, Pilze" }
+    },
+    {
+      "name": "Capricciosa",
+      "category": "classiche",
+      "glutenFree": false,
+      "price": null,
+      "confirmed": false,
+      "source": "esempio",
+      "ingredients": { "it": "pomodoro, mozzarella, prosciutto cotto, funghi, carciofi, olive", "en": "tomato, mozzarella, cooked ham, mushrooms, artichokes, olives", "de": "Tomate, Mozzarella, Kochschinken, Pilze, Artischocken, Oliven" }
+    },
+    {
+      "name": "Crudo e cipolla",
+      "category": "speciali",
+      "glutenFree": false,
+      "price": null,
+      "confirmed": false,
+      "source": "segnalata dai clienti",
+      "ingredients": { "it": "pomodoro, mozzarella, prosciutto crudo, cipolla", "en": "tomato, mozzarella, prosciutto crudo, onion", "de": "Tomate, Mozzarella, Rohschinken, Zwiebeln" }
+    },
+    {
+      "name": "Speck",
+      "category": "speciali",
+      "glutenFree": false,
+      "price": null,
+      "confirmed": false,
+      "source": "segnalata dai clienti",
+      "ingredients": { "it": "pomodoro, mozzarella, speck", "en": "tomato, mozzarella, speck", "de": "Tomate, Mozzarella, Speck" }
+    },
+    {
+      "name": "Mediterranea",
+      "category": "speciali",
+      "glutenFree": false,
+      "price": null,
+      "confirmed": false,
+      "source": "segnalata dai clienti",
+      "ingredients": { "it": "ingredienti da confermare", "en": "ingredients to be confirmed", "de": "Zutaten folgen" }
+    },
+    {
+      "name": "Quattro formaggi",
+      "category": "bianche",
+      "glutenFree": false,
+      "price": null,
+      "confirmed": false,
+      "source": "esempio",
+      "ingredients": { "it": "mozzarella, gorgonzola, formaggi misti", "en": "mozzarella, gorgonzola, mixed cheeses", "de": "Mozzarella, Gorgonzola, gemischte Käse" }
+    },
+    {
+      "name": "Focaccia",
+      "category": "bianche",
+      "glutenFree": true,
+      "price": null,
+      "confirmed": false,
+      "source": "esempio",
+      "ingredients": { "it": "olio extravergine, rosmarino, sale grosso", "en": "extra virgin olive oil, rosemary, coarse salt", "de": "natives Olivenöl extra, Rosmarin, grobes Salz" }
+    }
+  ],
+  "kitchen": [
+    {
+      "name": { "it": "Tortelli del giorno", "en": "Tortelli of the day", "de": "Tortelli des Tages" },
+      "detail": { "it": "ripieno diverso ogni giorno", "en": "a different filling every day", "de": "jeden Tag eine andere Füllung" },
+      "price": null,
+      "confirmed": false
+    },
+    {
+      "name": { "it": "Spaghetti alla pescatora", "en": "Spaghetti alla pescatora", "de": "Spaghetti alla pescatora" },
+      "detail": { "it": "frutti di mare", "en": "seafood", "de": "Meeresfrüchte" },
+      "price": null,
+      "confirmed": true
+    },
+    {
+      "name": { "it": "Cozze e vongole", "en": "Mussels and clams", "de": "Miesmuscheln und Venusmuscheln" },
+      "detail": { "it": "in padella", "en": "pan-cooked", "de": "aus der Pfanne" },
+      "price": null,
+      "confirmed": false
+    },
+    {
+      "name": { "it": "Fritto misto", "en": "Fritto misto", "de": "Fritto misto" },
+      "detail": { "it": "pesce di mare", "en": "mixed fried seafood", "de": "frittierte Meeresfrüchte" },
+      "price": null,
+      "confirmed": true
+    },
+    {
+      "name": { "it": "Tagliata", "en": "Tagliata", "de": "Tagliata" },
+      "detail": { "it": "all'aceto balsamico", "en": "sliced steak, balsamic vinegar", "de": "Rindersteak, Balsamico" },
+      "price": null,
+      "confirmed": true
+    },
+    {
+      "name": { "it": "Tiramisù", "en": "Tiramisù", "de": "Tiramisù" },
+      "detail": { "it": "da dividere, o no", "en": "to share, or not", "de": "zum Teilen, oder nicht" },
+      "price": null,
+      "confirmed": false
+    }
+  ]
+}

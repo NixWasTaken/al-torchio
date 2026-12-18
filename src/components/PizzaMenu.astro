@@ -1,0 +1,50 @@
+---
+import { getImage } from 'astro:assets';
+import { fill, t, type Lang } from '../i18n/ui';
+import menu from '../data/menu.json';
+import { image } from '../lib/images';
+import { price } from '../lib/contact';
+import Tbc from './Tbc.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+// The cursor trail uses ingredient photos only (never a stock pizza that could pass as theirs).
+const trail = await Promise.all(['tomatoes', 'basil', 'flour-dark', 'olive-oil', 'dough-balls', 'hands-shaping', 'flour-dust']
+  .map((n) => getImage({ src: image(n), format: 'webp', width: 480, quality: 66 })));
+const tabs = [{ f: 'all', label: t(lang, 'menu.all') }, ...menu.categories.map((c) => ({ f: c.id, label: c.label[lang] })), { f: 'gf', label: t(lang, 'menu.gf') }];
+const count = (n: number) => (n === 1 ? t(lang, 'menu.count1') : fill(t(lang, 'menu.count'), { n }));
+---
+<section class="section menu-sec" id="pizze" data-count-one={t(lang, 'menu.count1')} data-count-many={t(lang, 'menu.count')}>
+  <div class="trail" aria-hidden="true">
+    {trail.map((im) => <div class="trail-card"><img data-src={im.src} alt="" width="240" height="320" /></div>)}
+  </div>
+  <div class="sec-head">
+    <p class="eyebrow">{t(lang, 'menu.eyebrow')}</p>
+    <h2>{t(lang, 'menu.title')}</h2>
+  </div>
+
+  <div class="tabs" role="group" aria-label={t(lang, 'menu.filter')}>
+    {tabs.map((tb, i) => <button type="button" class="tab" aria-pressed={i === 0 ? 'true' : 'false'} data-f={tb.f}>{tb.label}</button>)}
+  </div>
+
+  <div class="pizzas">
+    <div class="pz pz-head" aria-hidden="true">
+      <span class="name">{t(lang, 'menu.col.name')}</span><span class="ing">{t(lang, 'menu.col.ingredients')}</span><span class="num">{t(lang, 'menu.col.price')}</span>
+    </div>
+    <ul class="pz-list">
+      {menu.pizzas.map((p) => (
+        <li class="pz" data-c={p.category} data-gf={p.glutenFree ? '1' : '0'}>
+          <span class="name" translate="no">{p.name}{p.glutenFree && <abbr class="badge" title={t(lang, 'menu.gfBadgeLabel')}>{t(lang, 'menu.gfBadge')}</abbr>}</span>
+          <span class="ing">{p.ingredients[lang]}</span>
+          <span class={`num ${price(p.price, lang) === '€ —' ? 'na' : ''}`}>{price(p.price, lang)}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <p class="sr-only" role="status" data-menu-count>{count(menu.pizzas.length)}</p>
+
+  <div class="list-foot">
+    <p class="eyebrow">{menu.note[lang]}<Tbc lang={lang} show={!menu.confirmed} /></p>
+    <a href={`/menu/al-torchio-menu-${lang}.pdf`} class="arrow" download>{t(lang, 'menu.pdf')}</a>
+  </div>
+  <p class="menu-note">{menu.glutenFreeNote[lang]}<Tbc lang={lang} show={!menu.glutenFreeNote.confirmed} /></p>
+</section>

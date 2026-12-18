@@ -1,0 +1,8 @@
+---
+// Visible marker for anything the restaurant has not confirmed yet. Disappears when the data
+// file says confirmed: true.
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; show?: boolean; block?: boolean }
+const { lang, show = true, block = false } = Astro.props;
+---
+{show && <span class={`tbc ${block ? 'tbc-block' : ''}`} data-tbc>[{t(lang, 'tbc')}]</span>}

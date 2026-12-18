@@ -1,0 +1,111 @@
+---
+// Privacy, cookie and credits text in three languages. Facts about the company are read from
+// site.json and stay marked until confirmed.
+import site from '../data/site.json';
+import type { Lang } from '../i18n/ui';
+import Tbc from './Tbc.astro';
+interface Props { lang: Lang; page: 'privacy' | 'cookie' | 'credits' }
+const { lang, page } = Astro.props;
+const c = site.company;
+const owner = c.legalName || site.name;
+const pexels = [
+  ['Video: mani che impastano / hands kneading dough', 'Roman Odintsov', 'https://www.pexels.com/video/close-up-of-a-person-kneading-a-dough-8190079/'],
+  ['Video: impasto (quadrato) / kneading (square)', 'Roman Odintsov (da verificare)', 'https://www.pexels.com/video/a-baker-kneading-the-dough-8190714/'],
+  ['Pomodori / tomatoes', 'Karyna Panchenko', 'https://www.pexels.com/photo/tomatoes-on-black-background-17176613/'],
+  ['Basilico / basil', '(da verificare)', 'https://www.pexels.com/photo/close-up-of-fresh-basil-leaves-in-garden-35494628/'],
+  ['Panetti / dough balls', 'VIVO Ken', 'https://www.pexels.com/photo/fresh-bread-dough-rising-on-baking-racks-36131750/'],
+  ['Olio / olive oil', 'Ana Karotkaya', 'https://www.pexels.com/photo/person-pouring-olive-oil-5737579/'],
+  ['Farina / flour', 'Ricardo Rojas', 'https://www.pexels.com/photo/close-up-of-person-hand-kneading-a-dough-5403020/'],
+  ['Farina, controluce / flour, backlit', 'Onur Kaya', 'https://www.pexels.com/photo/dramatic-flour-dusting-in-dark-kitchen-setting-36244833/'],
+  ['Mani sull’impasto / hands on dough', 'Anhelina Vasylyk', 'https://www.pexels.com/photo/close-up-of-hands-shaping-pizza-dough-in-kitchen-34413653/'],
+  ['Scarponi / hiking boots', 'Ron Lach', 'https://www.pexels.com/photo/close-up-of-hiking-boots-10433248/'],
+];
+---
+{page === 'privacy' && lang === 'it' && (
+  <div class="prose">
+    <p>Questa pagina spiega come vengono trattati i dati personali di chi visita questo sito, ai sensi del Regolamento (UE) 2016/679 (GDPR).</p>
+    <h2>Titolare del trattamento</h2>
+    <p>{owner}, {c.registeredOffice || `${site.address.street}, ${site.address.postalCode} ${site.address.locality} (${site.address.province})`} · P.IVA {c.vat || '—'} · e-mail {c.email || '—'}<Tbc lang={lang} show={!c.confirmed} /></p>
+    <h2>Che dati raccogliamo</h2>
+    <p>Il sito non ha moduli, non usa strumenti di statistica o di profilazione e non installa cookie. Non chiediamo né salviamo dati personali attraverso le pagine.</p>
+    <p>Come ogni sito, il server che lo ospita registra per motivi tecnici e di sicurezza alcuni dati di connessione (indirizzo IP, data e ora, pagina richiesta, browser). Il servizio di hosting è Netlify, Inc.<Tbc lang={lang} />, che agisce come responsabile del trattamento; i dati possono essere trattati negli Stati Uniti sulla base delle garanzie previste dal GDPR (Data Privacy Framework e clausole contrattuali standard). Base giuridica: legittimo interesse al funzionamento sicuro del sito (art. 6.1.f).</p>
+    <h2>Telefono, WhatsApp, Instagram, Google Maps</h2>
+    <p>I link "Chiama", "Prenota", Instagram e Google Maps aprono servizi esterni solo quando li tocchi. Se ci chiami o ci scrivi, useremo nome, numero e dettagli della prenotazione solo per gestirla. Per i servizi esterni valgono le informative di WhatsApp, Meta e Google.</p>
+    <h2>Per quanto tempo</h2>
+    <p>I dati di connessione sono conservati dal fornitore di hosting per il tempo strettamente necessario; i dati di una prenotazione fino alla data della prenotazione stessa, salvo obblighi di legge.</p>
+    <h2>I tuoi diritti</h2>
+    <p>Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opporti al trattamento (artt. 15–22 GDPR) scrivendo al titolare. Puoi anche presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+    <p style="color:var(--muted)">Ultimo aggiornamento: dicembre 2026.</p>
+  </div>
+)}
+{page === 'privacy' && lang === 'en' && (
+  <div class="prose">
+    <p>This page explains how personal data of visitors to this website is handled under Regulation (EU) 2016/679 (GDPR).</p>
+    <h2>Data controller</h2>
+    <p>{owner}, {c.registeredOffice || `${site.address.street}, ${site.address.postalCode} ${site.address.locality} (${site.address.province}), Italy`} · VAT no. {c.vat || '—'} · e-mail {c.email || '—'}<Tbc lang={lang} show={!c.confirmed} /></p>
+    <h2>What we collect</h2>
+    <p>The site has no forms, no analytics or profiling tools and sets no cookies. We do not ask for or store personal data through these pages.</p>
+    <p>Like any website, the hosting server records some connection data for technical and security reasons (IP address, date and time, page requested, browser). Hosting is provided by Netlify, Inc.<Tbc lang={lang} /> as data processor; data may be processed in the United States under the safeguards of the GDPR (Data Privacy Framework and standard contractual clauses). Legal basis: legitimate interest in running the site securely (Art. 6(1)(f)).</p>
+    <h2>Phone, WhatsApp, Instagram, Google Maps</h2>
+    <p>The "Call", "Book", Instagram and Google Maps links open external services only when you tap them. If you call or message us, we use your name, number and booking details only to handle the booking. The privacy notices of WhatsApp, Meta and Google apply to their services.</p>
+    <h2>How long</h2>
+    <p>Connection data is kept by the hosting provider only as long as necessary; booking details until the date of the booking, unless the law requires otherwise.</p>
+    <h2>Your rights</h2>
+    <p>You can ask for access, correction, erasure, restriction or portability of your data and object to its processing (Arts. 15–22 GDPR) by writing to the controller, and you can lodge a complaint with the Italian data protection authority (garanteprivacy.it).</p>
+    <p style="color:var(--muted)">Last updated: December 2026.</p>
+  </div>
+)}
+{page === 'privacy' && lang === 'de' && (
+  <div class="prose">
+    <p>Diese Seite erklärt, wie personenbezogene Daten der Besucher dieser Website gemäß Verordnung (EU) 2016/679 (DSGVO) verarbeitet werden.</p>
+    <h2>Verantwortlicher</h2>
+    <p>{owner}, {c.registeredOffice || `${site.address.street}, ${site.address.postalCode} ${site.address.locality} (${site.address.province}), Italien`} · MwSt.-Nr. {c.vat || '—'} · E-Mail {c.email || '—'}<Tbc lang={lang} show={!c.confirmed} /></p>
+    <h2>Welche Daten wir erheben</h2>
+    <p>Die Website hat keine Formulare, verwendet keine Statistik- oder Tracking-Werkzeuge und setzt keine Cookies. Über diese Seiten fragen oder speichern wir keine personenbezogenen Daten.</p>
+    <p>Wie jede Website protokolliert der Hosting-Server aus technischen und Sicherheitsgründen einige Verbindungsdaten (IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser). Hosting-Anbieter ist Netlify, Inc.<Tbc lang={lang} /> als Auftragsverarbeiter; die Daten können in den USA auf Grundlage der Garantien der DSGVO (Data Privacy Framework und Standardvertragsklauseln) verarbeitet werden. Rechtsgrundlage: berechtigtes Interesse am sicheren Betrieb der Website (Art. 6 Abs. 1 lit. f).</p>
+    <h2>Telefon, WhatsApp, Instagram, Google Maps</h2>
+    <p>Die Links „Anrufen“, „Reservieren“, Instagram und Google Maps öffnen externe Dienste erst, wenn ihr sie antippt. Wenn ihr uns anruft oder schreibt, nutzen wir Name, Nummer und Reservierungsdaten nur für die Reservierung. Für die externen Dienste gelten die Datenschutzhinweise von WhatsApp, Meta und Google.</p>
+    <h2>Speicherdauer</h2>
+    <p>Verbindungsdaten speichert der Hosting-Anbieter nur so lange wie nötig; Reservierungsdaten bis zum Tag der Reservierung, sofern das Gesetz nichts anderes verlangt.</p>
+    <h2>Eure Rechte</h2>
+    <p>Ihr könnt Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit verlangen und der Verarbeitung widersprechen (Art. 15–22 DSGVO), indem ihr dem Verantwortlichen schreibt, und euch bei der italienischen Datenschutzbehörde beschweren (garanteprivacy.it).</p>
+    <p style="color:var(--muted)">Stand: Dezember 2026.</p>
+  </div>
+)}
+
+{page === 'cookie' && (
+  <div class="prose">
+    {lang === 'it' && <>
+      <p>Questo sito <strong>non usa cookie</strong>: né tecnici, né di statistica, né di profilazione. Per questo non ti chiediamo il consenso.</p>
+      <p>Usiamo solo il <em>sessionStorage</em> del browser per ricordare, durante la visita, che hai già visto l’animazione iniziale. Non contiene dati personali e si cancella da solo quando chiudi la scheda.</p>
+      <table><thead><tr><th>Nome</th><th>Tipo</th><th>Scopo</th><th>Durata</th></tr></thead><tbody><tr><td>torchio-intro</td><td>sessionStorage</td><td>Non ripetere l’animazione iniziale</td><td>Fino alla chiusura della scheda</td></tr></tbody></table>
+      <p>Font, immagini, video e mappa sono serviti da questo sito: nessuna richiesta a Google o ad altri servizi esterni finché non tocchi un link esterno.</p>
+    </>}
+    {lang === 'en' && <>
+      <p>This site <strong>does not use cookies</strong>: no technical, analytics or profiling cookies. That is why we don’t ask for consent.</p>
+      <p>We only use the browser’s <em>sessionStorage</em> to remember, during your visit, that you have already seen the opening animation. It holds no personal data and clears itself when you close the tab.</p>
+      <table><thead><tr><th>Name</th><th>Type</th><th>Purpose</th><th>Duration</th></tr></thead><tbody><tr><td>torchio-intro</td><td>sessionStorage</td><td>Don’t replay the opening animation</td><td>Until the tab is closed</td></tr></tbody></table>
+      <p>Fonts, images, video and the map are served by this site: there are no requests to Google or other external services until you tap an external link.</p>
+    </>}
+    {lang === 'de' && <>
+      <p>Diese Website <strong>verwendet keine Cookies</strong>: weder technische noch Statistik- oder Tracking-Cookies. Deshalb fragen wir nicht nach einer Einwilligung.</p>
+      <p>Wir nutzen nur den <em>sessionStorage</em> des Browsers, um uns während des Besuchs zu merken, dass ihr die Eröffnungsanimation schon gesehen habt. Er enthält keine personenbezogenen Daten und löscht sich beim Schließen des Tabs.</p>
+      <table><thead><tr><th>Name</th><th>Art</th><th>Zweck</th><th>Dauer</th></tr></thead><tbody><tr><td>torchio-intro</td><td>sessionStorage</td><td>Eröffnungsanimation nicht wiederholen</td><td>Bis der Tab geschlossen wird</td></tr></tbody></table>
+      <p>Schriften, Bilder, Video und Karte kommen von dieser Website: keine Anfragen an Google oder andere externe Dienste, solange ihr keinen externen Link antippt.</p>
+    </>}
+  </div>
+)}
+
+{page === 'credits' && (
+  <div class="prose">
+    <p>{lang === 'it' ? 'Foto e video d’archivio usati solo per ingredienti, mani al lavoro e dettagli: le foto della sala, dei piatti e delle pizze saranno di Al Torchio.' : lang === 'en' ? 'Stock photos and video are used only for ingredients, hands at work and details: photos of the room, the dishes and the pizzas will be Al Torchio’s own.' : 'Archivfotos und -videos zeigen nur Zutaten, arbeitende Hände und Details: Fotos vom Lokal, von den Gerichten und Pizzen kommen von Al Torchio selbst.'}</p>
+    <h2>Pexels</h2>
+    <table><thead><tr><th>{lang === 'de' ? 'Motiv' : lang === 'en' ? 'Subject' : 'Soggetto'}</th><th>{lang === 'de' ? 'Autor' : lang === 'en' ? 'Author' : 'Autore'}</th></tr></thead>
+      <tbody>{pexels.map(([s, a, u]) => <tr><td><a href={u} target="_blank" rel="noopener">{s}</a></td><td>{a}</td></tr>)}</tbody></table>
+    <p>Pexels License (pexels.com/license).</p>
+    <h2>{lang === 'it' ? 'Mappa' : lang === 'en' ? 'Map' : 'Karte'}</h2>
+    <p>© OpenStreetMap contributors (openstreetmap.org/copyright), via Overture Maps Foundation. ODbL 1.0.</p>
+    <h2>{lang === 'it' ? 'Caratteri' : lang === 'en' ? 'Typefaces' : 'Schriften'}</h2>
+    <p>Instrument Serif (Rodrigo Fuenzalida, Jordan Egstad) · Inter (Rasmus Andersson). SIL Open Font License 1.1 (<a href="/fonts/OFL-InstrumentSerif.txt">OFL</a>, <a href="/fonts/OFL-Inter.txt">OFL</a>).</p>
+  </div>
+)}

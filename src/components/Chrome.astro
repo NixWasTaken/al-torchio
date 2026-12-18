@@ -1,0 +1,51 @@
+---
+// Page chrome outside the hero: the compact bar that returns on scroll-up, the full-screen
+// phone menu, and the floating call pill with the live open/closed dot.
+import { t, type Lang, type PageKey } from '../i18n/ui';
+import { bookHref, tel } from '../lib/contact';
+import site from '../data/site.json';
+import LangSwitch from './LangSwitch.astro';
+interface Props { lang: Lang; page?: PageKey }
+const { lang, page = 'home' } = Astro.props;
+const links = [
+  ['#pizze', 'nav.pizze'], ['#cucina', 'nav.cucina'], ['#locale', 'nav.locale'], ['#asporto', 'nav.asporto'], ['#dove-siamo', 'nav.dove'],
+] as const;
+---
+<div class="topbar" inert aria-hidden="true">
+  <a href="#top" class="topbar-mark" translate="no">Al Torchio</a>
+  <nav class="topbar-links" aria-label={t(lang, 'nav.main')}>
+    {links.map(([h, k]) => <a href={h}>{t(lang, k)}</a>)}
+  </nav>
+  <div class="topbar-end">
+    <LangSwitch lang={lang} page={page} />
+    <a href={bookHref(lang)} class="btn-sm">{t(lang, 'nav.book')}</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobile-menu">{t(lang, 'nav.menu')}</button>
+  </div>
+</div>
+
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label={t(lang, 'nav.menu')} hidden>
+  <div class="mm-top">
+    <span translate="no">Al Torchio</span>
+    <button type="button" class="mm-close">{t(lang, 'nav.close')}</button>
+  </div>
+  <nav class="mm-links" aria-label={t(lang, 'nav.main')}>
+    {links.map(([h, k]) => <a href={h}>{t(lang, k)}</a>)}
+  </nav>
+  <div>
+    <div class="mm-cta">
+      <a class="btn" href={tel}>{t(lang, 'nav.call')} · {site.phone.display}</a>
+      <a class="btn ghost" href={bookHref(lang)}>{t(lang, 'nav.book')}</a>
+    </div>
+    <div class="mm-foot" style="margin-top:24px">
+      <p class="eyebrow">{site.address.streetShort} · {site.address.locality}</p>
+      <LangSwitch lang={lang} page={page} />
+    </div>
+  </div>
+</div>
+
+<a class="call-pill" href={tel} data-status-pill>
+  <span class="dot" aria-hidden="true"></span>
+  <span class="status-txt" data-status-short></span>
+  <span class="sep" aria-hidden="true" data-status-sep hidden>·</span>
+  <span>{t(lang, 'pill.call')}</span>
+</a>

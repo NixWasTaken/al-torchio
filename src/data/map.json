@@ -1,0 +1,22 @@
+{
+ "frame": [
+  1200,
+  640
+ ],
+ "pin": {
+  "x": 50.0,
+  "y": 52.0
+ },
+ "labels": [
+  {
+   "name": "Piazza Quattro Novembre",
+   "x": 58.0,
+   "y": 85.09
+  }
+ ],
+ "scale": {
+  "meters": 100,
+  "px": 161.3
+ },
+ "attribution": "\u00a9 OpenStreetMap contributors \u00b7 Overture Maps Foundation (ODbL)"
+}

@@ -1,0 +1,34 @@
+---
+import { t, type Lang } from '../i18n/ui';
+import menu from '../data/menu.json';
+import hours from '../data/hours.json';
+import { price } from '../lib/contact';
+import Ph from './Ph.astro';
+import Tbc from './Tbc.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const shots = ['Tortelli del giorno', 'Spaghetti alla pescatora', 'Fritto misto', 'Tagliata all’aceto balsamico', 'Tiramisù'];
+---
+<section class="section" id="cucina">
+  <div class="split">
+    <div class="scroll-stack">
+      {shots.map((label, i) => <figure class="ss-card" style={`--i:${i}`}><Ph lang={lang} label={label} /></figure>)}
+    </div>
+    <div class="copy">
+      <div>
+        <p class="eyebrow" style="margin-bottom:16px">{t(lang, 'kitchen.eyebrow')}</p>
+        <h2>{t(lang, 'kitchen.title')}</h2>
+      </div>
+      <ul class="dishes">
+        {menu.kitchen.map((d) => (
+          <li>
+            <span class="dname">{d.name[lang]}<Tbc lang={lang} show={!d.confirmed} /></span>
+            <span class="dish-detail">{d.detail[lang]}</span>
+            <span class={`dish-price ${price(d.price, lang) === '€ —' ? 'na' : ''}`}>{price(d.price, lang)}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="eyebrow">{hours.lunch.text[lang]}<Tbc lang={lang} show={!hours.lunch.confirmed} /></p>
+    </div>
+  </div>
+</section>

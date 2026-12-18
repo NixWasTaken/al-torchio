@@ -1,0 +1,31 @@
+---
+// Seven shots between the quote and the menu. Ingredients are stock (credited in CREDITS.md);
+// the pizzas must be Al Torchio's own, so they stay marked placeholders until the shoot.
+import { t, type Lang } from '../i18n/ui';
+import Photo from './Photo.astro';
+import Ph from './Ph.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+type Item = { img?: string; ph?: string; pos?: string; cap: Record<Lang, string> };
+const items: Item[] = [
+  { img: 'tomatoes', cap: { it: 'Pomodoro', en: 'Tomatoes', de: 'Tomaten' } },
+  { ph: 'Pizza Margherita', cap: { it: 'Margherita', en: 'Margherita', de: 'Margherita' } },
+  { img: 'basil', cap: { it: 'Basilico', en: 'Basil', de: 'Basilikum' } },
+  { img: 'dough-balls', pos: '40% 60%', cap: { it: 'I panetti', en: 'Dough balls', de: 'Teiglinge' } },
+  { ph: 'La pizza della casa', cap: { it: 'La pizza della casa', en: 'The house pizza', de: 'Pizza des Hauses' } },
+  { img: 'olive-oil', cap: { it: 'Olio', en: 'Olive oil', de: 'Olivenöl' } },
+  { img: 'flour-dust', pos: '40% 50%', cap: { it: 'Farina', en: 'Flour', de: 'Mehl' } },
+];
+---
+<section class="strip" aria-label={t(lang, 'strip.label')}>
+  <div class="strip-track">
+    {items.map((it) => (
+      <figure class="strip-card">
+        <div class="strip-frame">
+          {it.img ? <Photo name={it.img} alt="" sizes="(max-width: 860px) 64vw, 21vw" widths={[300, 450, 660]} position={it.pos} /> : <Ph lang={lang} label={it.ph!} />}
+        </div>
+        <figcaption class="eyebrow">{it.cap[lang]}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>

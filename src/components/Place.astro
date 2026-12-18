@@ -1,0 +1,36 @@
+---
+// "Il locale": the title stays pinned while photos of the room drift up over it at different
+// speeds. Until the shoot, every frame is a marked placeholder (these must be real photos).
+import { t, type Lang } from '../i18n/ui';
+import Ph from './Ph.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+// [label, top vh, left vw, width vw, speed, phone left vw, phone width vw, aspect w/h]
+const spots: [string, number, number, number, number, number, number, number][] = [
+  ['La sala la sera', 70, 8, 20, 0.12, 5, 44, 3 / 4],
+  ['I tavoli all’aperto', 96, 64, 24, -0.06, 50, 45, 4 / 3],
+  ['Il forno', 130, 36, 16, 0.18, 8, 40, 4 / 5],
+  ['L’ingresso su Via Marconi', 160, 78, 16, 0.06, 54, 40, 3 / 4],
+  ['Il pizzaiolo al lavoro', 188, 12, 22, -0.08, 5, 44, 4 / 5],
+  ['Una tavolata', 218, 56, 20, 0.15, 50, 45, 4 / 3],
+  ['Il bancone', 248, 30, 16, 0.04, 8, 40, 1],
+  ['Via Marconi, la sera', 272, 72, 18, -0.06, 52, 43, 3 / 4],
+];
+const radius = (r: number) => (r <= 1 ? `--rx:50%;--ry:${(50 * r).toFixed(1)}%` : `--rx:${(50 / r).toFixed(1)}%;--ry:50%`);
+---
+<section class="drift" id="locale">
+  <div class="drift-stage">
+    <div>
+      <p class="eyebrow">{t(lang, 'place.eyebrow')}</p>
+      <h2 set:html={t(lang, 'place.title')} />
+      <p class="caption">{t(lang, 'place.caption')}</p>
+    </div>
+  </div>
+  <div class="drift-layer">
+    {spots.map(([label, y, x, w, speed, mx, mw, r]) => (
+      <div class="drift-item" data-speed={speed} style={`--y:${y};--x:${x};--w:${w};--mx:${mx};--mw:${mw}`}>
+        <div class="g-item" style={`aspect-ratio:${r};${radius(r)}`}><Ph lang={lang} label={label} style="position:absolute;inset:0" /></div>
+      </div>
+    ))}
+  </div>
+</section>

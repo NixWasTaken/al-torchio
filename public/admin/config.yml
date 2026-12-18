@@ -1,0 +1,257 @@
+# Al Torchio · content editor (Decap CMS). The owner edits menu, hours, takeaway and contact
+# details here; saving commits to the repository and Netlify rebuilds the site in about a minute.
+# Every fact has a "Confermato" switch: while it is off, the site shows [DA CONFERMARE] next to it.
+backend:
+  name: git-gateway
+  branch: master
+locale: it
+site_url: https://altorchio-strigno.netlify.app
+display_url: https://altorchio-strigno.netlify.app
+media_folder: src/assets/img
+public_folder: /src/assets/img
+
+collections:
+  - name: contenuti
+    label: Contenuti del sito
+    editor: { preview: false }
+    files:
+      # ------------------------------------------------------------------ MENU
+      - name: menu
+        label: Menu (pizze e cucina)
+        file: src/data/menu.json
+        format: json
+        fields:
+          - { name: confirmed, label: "Menu confermato (toglie [DA CONFERMARE])", widget: boolean, default: false }
+          - name: note
+            label: Nota sotto il menu
+            widget: object
+            fields:
+              - { name: it, label: Italiano, widget: string }
+              - { name: en, label: English, widget: string }
+              - { name: de, label: Deutsch, widget: string }
+          - name: glutenFreeNote
+            label: Nota senza glutine
+            widget: object
+            fields:
+              - { name: confirmed, label: Confermato, widget: boolean, default: false }
+              - { name: it, label: Italiano, widget: string }
+              - { name: en, label: English, widget: string }
+              - { name: de, label: Deutsch, widget: string }
+          - name: categories
+            label: Categorie (schede del filtro)
+            widget: list
+            summary: "{{fields.label.it}}"
+            fields:
+              - { name: id, label: "Codice (minuscolo, senza spazi)", widget: string }
+              - name: label
+                label: Nome
+                widget: object
+                fields:
+                  - { name: it, label: Italiano, widget: string }
+                  - { name: en, label: English, widget: string }
+                  - { name: de, label: Deutsch, widget: string }
+          - name: pizzas
+            label: Pizze
+            widget: list
+            summary: "{{fields.name}} · {{fields.price}} €"
+            fields:
+              - { name: name, label: Nome, widget: string }
+              - { name: category, label: "Categoria (codice)", widget: select, options: [classiche, speciali, bianche] }
+              - { name: glutenFree, label: Disponibile senza glutine, widget: boolean, default: false }
+              - { name: price, label: "Prezzo (€, es. 8.5)", widget: number, value_type: float, min: 0, step: 0.5, required: false }
+              - { name: confirmed, label: Confermata, widget: boolean, default: false }
+              - { name: source, label: Fonte, widget: hidden, default: "titolare" }
+              - name: ingredients
+                label: Ingredienti
+                widget: object
+                fields:
+                  - { name: it, label: Italiano, widget: string }
+                  - { name: en, label: English, widget: string }
+                  - { name: de, label: Deutsch, widget: string }
+          - name: kitchen
+            label: La cucina (piatti)
+            widget: list
+            summary: "{{fields.name.it}}"
+            fields:
+              - name: name
+                label: Piatto
+                widget: object
+                fields:
+                  - { name: it, label: Italiano, widget: string }
+                  - { name: en, label: English, widget: string }
+                  - { name: de, label: Deutsch, widget: string }
+              - name: detail
+                label: Dettaglio
+                widget: object
+                fields:
+                  - { name: it, label: Italiano, widget: string }
+                  - { name: en, label: English, widget: string }
+                  - { name: de, label: Deutsch, widget: string }
+              - { name: price, label: "Prezzo (€)", widget: number, value_type: float, min: 0, step: 0.5, required: false }
+              - { name: confirmed, label: Confermato, widget: boolean, default: false }
+
+      # ------------------------------------------------------------------ ORARI
+      - name: orari
+        label: Orari e chiusure
+        file: src/data/hours.json
+        format: json
+        fields:
+          - { name: timezone, label: Fuso orario, widget: hidden, default: Europe/Rome }
+          - { name: confirmed, label: "Orari confermati (toglie [DA CONFERMARE])", widget: boolean, default: false }
+          - { name: note, label: Nota interna, widget: text, required: false }
+          - name: days
+            label: Settimana
+            widget: list
+            allow_add: false
+            summary: "{{fields.day}}"
+            fields:
+              - { name: day, label: Giorno, widget: select, options: [{ label: Lunedì, value: mon }, { label: Martedì, value: tue }, { label: Mercoledì, value: wed }, { label: Giovedì, value: thu }, { label: Venerdì, value: fri }, { label: Sabato, value: sat }, { label: Domenica, value: sun }] }
+              - { name: closed, label: Chiuso tutto il giorno, widget: boolean, default: false }
+              - name: slots
+                label: Fasce orarie
+                widget: list
+                summary: "{{fields.from}}–{{fields.to}}"
+                fields:
+                  - { name: from, label: "Dalle (HH:MM)", widget: string, pattern: ['^([01]\d|2[0-3]):[0-5]\d$', "Formato HH:MM"] }
+                  - { name: to, label: "Alle (HH:MM)", widget: string, pattern: ['^([01]\d|2[0-3]):[0-5]\d$', "Formato HH:MM"] }
+          - name: lunch
+            label: Pranzo
+            widget: object
+            fields:
+              - { name: confirmed, label: Confermato, widget: boolean, default: false }
+              - name: text
+                label: Testo
+                widget: object
+                fields:
+                  - { name: it, label: Italiano, widget: string }
+                  - { name: en, label: English, widget: string }
+                  - { name: de, label: Deutsch, widget: string }
+          - name: closures
+            label: "Chiusure straordinarie (ferie, festività)"
+            widget: list
+            required: false
+            summary: "{{fields.from}} → {{fields.to}}"
+            fields:
+              - { name: from, label: Dal, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+              - { name: to, label: Al, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+
+      # ------------------------------------------------------------------ ASPORTO
+      - name: asporto
+        label: Asporto
+        file: src/data/asporto.json
+        format: json
+        fields:
+          - { name: confirmed, label: Confermato, widget: boolean, default: false }
+          - { name: pickupFrom, label: "Ritiro dalle (HH:MM)", widget: string, required: false }
+          - { name: boxFee, label: "Supplemento cartone (es. 0,50 €)", widget: string, required: false }
+          - name: note
+            label: Nota
+            widget: object
+            fields:
+              - { name: it, label: Italiano, widget: string }
+              - { name: en, label: English, widget: string }
+              - { name: de, label: Deutsch, widget: string }
+          - name: steps
+            label: Passaggi
+            widget: list
+            allow_add: false
+            summary: "{{fields.title.it}}"
+            fields:
+              - { name: action, label: Azione, widget: select, options: [call, whatsapp, map] }
+              - { name: title, label: Titolo, widget: object, fields: [{ name: it, label: Italiano, widget: string }, { name: en, label: English, widget: string }, { name: de, label: Deutsch, widget: string }] }
+              - { name: text, label: Testo, widget: object, fields: [{ name: it, label: Italiano, widget: text }, { name: en, label: English, widget: text }, { name: de, label: Deutsch, widget: text }] }
+              - { name: kind, label: Etichetta, widget: object, fields: [{ name: it, label: Italiano, widget: string }, { name: en, label: English, widget: string }, { name: de, label: Deutsch, widget: string }] }
+
+      # ------------------------------------------------------------------ SITO
+      - name: sito
+        label: Contatti, azienda e numeri
+        file: src/data/site.json
+        format: json
+        fields:
+          - { name: name, label: Nome completo, widget: string }
+          - { name: shortName, label: Nome breve, widget: string }
+          - name: address
+            label: Indirizzo
+            widget: object
+            fields:
+              - { name: street, label: Via, widget: string }
+              - { name: streetShort, label: Via (breve), widget: string }
+              - { name: postalCode, label: CAP, widget: string }
+              - { name: locality, label: Località, widget: string }
+              - { name: municipality, label: Comune, widget: string }
+              - { name: province, label: Provincia, widget: string }
+              - { name: country, label: Paese, widget: hidden, default: IT }
+          - name: geo
+            label: Coordinate
+            widget: object
+            collapsed: true
+            fields:
+              - { name: lat, label: Latitudine, widget: number, value_type: float }
+              - { name: lng, label: Longitudine, widget: number, value_type: float }
+              - { name: elevation, label: Altitudine (m), widget: number }
+          - { name: mapsUrl, label: Link Google Maps, widget: string }
+          - name: phone
+            label: Telefono
+            widget: object
+            fields:
+              - { name: display, label: "Come appare (es. 0461 523034)", widget: string }
+              - { name: e164, label: "Formato internazionale (es. +390461523034)", widget: string, pattern: ['^\+39\d{6,11}$', "Es. +390461523034"] }
+              - { name: confirmed, label: Confermato, widget: boolean, default: false }
+              - { name: note, label: Nota interna, widget: text, required: false }
+          - name: whatsapp
+            label: WhatsApp per le prenotazioni
+            widget: object
+            fields:
+              - { name: e164, label: "Numero (es. +393331234567); vuoto = 'Prenota' chiama il telefono", widget: string, required: false }
+              - { name: confirmed, label: Confermato, widget: boolean, default: false }
+              - { name: note, label: Nota interna, widget: text, required: false }
+          - name: instagram
+            label: Instagram
+            widget: object
+            fields:
+              - { name: handle, label: Nome utente, widget: string }
+              - { name: url, label: Link, widget: string }
+          - name: company
+            label: Dati aziendali (footer e privacy)
+            widget: object
+            fields:
+              - { name: legalName, label: Ragione sociale, widget: string, required: false }
+              - { name: vat, label: Partita IVA, widget: string, required: false }
+              - { name: registeredOffice, label: Sede legale, widget: string, required: false }
+              - { name: email, label: E-mail per la privacy, widget: string, required: false }
+              - { name: confirmed, label: Confermato, widget: boolean, default: false }
+              - { name: note, label: Nota interna, widget: text, required: false }
+          - name: owner
+            label: Titolare
+            widget: object
+            fields:
+              - { name: name, label: Nome, widget: string, required: false }
+              - { name: confirmed, label: Confermato, widget: boolean, default: false }
+          - name: quote
+            label: Citazione del titolare
+            widget: object
+            fields:
+              - { name: confirmed, label: "Citazione approvata", widget: boolean, default: false }
+          - name: stats
+            label: I numeri (3)
+            widget: list
+            allow_add: false
+            summary: "{{fields.value}}{{fields.suffix}} · {{fields.label.it}}"
+            fields:
+              - { name: value, label: Numero, widget: number, required: false }
+              - { name: suffix, label: "Dopo il numero (es. h, +)", widget: string, required: false }
+              - { name: confirmed, label: Confermato, widget: boolean, default: false }
+              - name: label
+                label: Testo (usa <br> per andare a capo)
+                widget: object
+                fields:
+                  - { name: it, label: Italiano, widget: string }
+                  - { name: en, label: English, widget: string }
+                  - { name: de, label: Deutsch, widget: string }
+          - name: woodFiredOven
+            label: Forno a legna
+            widget: object
+            fields:
+              - { name: value, label: "Il forno è a legna", widget: boolean, required: false }
+              - { name: confirmed, label: Confermato, widget: boolean, default: false }
+              - { name: note, label: Nota interna, widget: text, required: false }

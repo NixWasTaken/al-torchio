@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.astro/
+.netlify/
+*.log
+# analysis material: never shipped, third-party content kept out of git
+reference/screens/
+reference/sections/
+reference/states/
+reference/motion/
+reference/source/
+reference/recon.json
+research/raw/
+# working files
+.tmp/
+
+# QA images include reference screenshots; keep them local
+qa/*.png

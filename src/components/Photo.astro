@@ -1,0 +1,33 @@
+---
+// A responsive photo: AVIF + WebP with a JPEG fallback, sized for where it sits.
+import { Picture } from 'astro:assets';
+import { image } from '../lib/images';
+
+interface Props {
+  name: string;
+  alt: string;
+  sizes: string;
+  widths?: number[];
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  priority?: boolean;
+  position?: string;
+}
+const { name, alt, sizes, widths = [360, 540, 720, 960, 1280, 1600], class: cls, loading = 'lazy', priority = false, position } = Astro.props;
+const src = image(name);
+const w = widths.filter((x) => x <= src.width);
+---
+<Picture
+  src={src}
+  alt={alt}
+  widths={w.length ? w : [src.width]}
+  sizes={sizes}
+  formats={['avif', 'webp']}
+  fallbackFormat="jpg"
+  quality={72}
+  class={cls}
+  loading={priority ? 'eager' : loading}
+  decoding={priority ? 'sync' : 'async'}
+  fetchpriority={priority ? 'high' : undefined}
+  style={position ? `object-position:${position}` : undefined}
+/>

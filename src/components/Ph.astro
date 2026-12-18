@@ -1,0 +1,10 @@
+---
+// Placeholder for a photo that must be real (the room, the terrace, the dishes). Clearly marked
+// so it can never pass for the real thing. Every one is listed by data-placeholder.
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; label: string; tiny?: boolean; class?: string; style?: string }
+const { lang, label, tiny = false, class: cls = '', style } = Astro.props;
+---
+<div class={`ph ${tiny ? 'ph-tiny' : ''} ${cls}`} role="img" aria-label={`${t(lang, 'ph.prefix')}: ${label}`} data-placeholder={label} style={style}>
+  <span class="ph-label"><b>[{t(lang, 'tbc')}]</b> {t(lang, 'ph.prefix')} · {label}</span>
+</div>

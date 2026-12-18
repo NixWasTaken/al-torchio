@@ -1,0 +1,176 @@
+// Interface copy for the three languages. Italian is the source; English and German are written
+// to read naturally, not word for word. Facts live in src/data/*.json, not here.
+
+export const LANGS = ['it', 'en', 'de'] as const;
+export type Lang = (typeof LANGS)[number];
+
+export const LOCALE: Record<Lang, string> = { it: 'it_IT', en: 'en_GB', de: 'de_DE' };
+export const HTML_LANG: Record<Lang, string> = { it: 'it', en: 'en', de: 'de' };
+
+/** Page slugs per language: the same page has its own URL in each language. */
+export const PAGES = {
+  home: { it: '/', en: '/en/', de: '/de/' },
+  privacy: { it: '/privacy/', en: '/en/privacy/', de: '/de/datenschutz/' },
+  cookie: { it: '/cookie/', en: '/en/cookies/', de: '/de/cookies/' },
+  credits: { it: '/crediti/', en: '/en/credits/', de: '/de/credits/' },
+} as const;
+export type PageKey = keyof typeof PAGES;
+
+export const ui = {
+  it: {
+    'meta.title': 'Al Torchio · Pizzeria e ristorante a Strigno, Valsugana',
+    'meta.description': 'Pizzeria e ristorante in Via G. Marconi 11 a Strigno (Castel Ivano), in Valsugana. Pizza la sera, primi, fritto misto e tagliata. Da asporto e su prenotazione.',
+    'skip': 'Vai al contenuto',
+    'nav.pizze': 'Pizze', 'nav.cucina': 'Cucina', 'nav.locale': 'Il locale', 'nav.asporto': 'Asporto', 'nav.dove': 'Dove siamo',
+    'nav.call': 'Chiama', 'nav.book': 'Prenota', 'nav.menu': 'Menu', 'nav.close': 'Chiudi', 'nav.home': 'Al Torchio, torna su',
+    'nav.lang': 'Lingua', 'nav.main': 'Navigazione principale',
+    'hero.tag': 'Pizzeria e ristorante<br>a Strigno',
+    'hero.statement': 'Pizze croccanti, primi e fritto misto in una sala piccola e accogliente, a due passi dal centro di Strigno.',
+    'hero.link': 'Le pizze',
+    'hero.scroll': 'Scorri', 'hero.scrollLabel': 'Scorri verso il basso',
+    'rules.eyebrow': 'Regole della casa', 'rules.title': 'Come a casa',
+    'rules.1.title': 'Prenota, se puoi.', 'rules.1.text': 'La sala è piccola e la sera si riempie in fretta. Una telefonata e il tavolo è tuo.',
+    'rules.2.title': 'Le mani sono ammesse.', 'rules.2.text': 'Forchetta e coltello ci sono. Ma la pizza a spicchi si mangia così, e nessuno ti guarda storto.',
+    'rules.3.title': 'Scarponi benvenuti.', 'rules.3.text': 'Scendi dal Lagorai o arrivi dalla ciclabile? Si entra come si è: un po’ di polvere del sentiero non ha mai fatto male a nessuno.',
+    'rules.2.video': 'Mani che lavorano un impasto su un piano infarinato (video d’archivio)',
+    'rules.3.alt': 'Scarponi da montagna su un sentiero di bosco (foto d’archivio)',
+    'quote.parts': ['«Vogliamo che qui ci si senta a casa: l’impasto che riposa con calma ', ', la pizza che arriva croccante al tavolo ', ' e nessuno che esce senza dire “alla prossima” ', '.»'],
+    'quote.by': 'Il titolare, Al Torchio',
+    'strip.label': 'Farina, pomodoro, basilico, olio: gli ingredienti',
+    'menu.eyebrow': 'Dal forno', 'menu.title': 'Le pizze', 'menu.filter': 'Filtra le pizze',
+    'menu.all': 'Tutte', 'menu.gf': 'Senza glutine',
+    'menu.col.name': 'Pizza', 'menu.col.ingredients': 'Ingredienti', 'menu.col.price': 'Prezzo',
+    'menu.gfBadge': 'SG', 'menu.gfBadgeLabel': 'disponibile senza glutine',
+    'menu.count': '{n} pizze', 'menu.count1': '1 pizza',
+    'menu.pdf': 'Scarica il menu (PDF)',
+    'kitchen.eyebrow': 'Dalla cucina', 'kitchen.title': 'Non solo pizza',
+    'place.eyebrow': 'Il locale', 'place.title': 'In Via Marconi,<br>a due passi dal centro',
+    'place.caption': 'Dentro, una sala piccola e accogliente. Fuori, qualche tavolo all’aperto lungo la via.',
+    'asporto.eyebrow': 'Da asporto', 'asporto.title': 'Si porta via',
+    'asporto.cta.call': 'Chiama', 'asporto.cta.whatsapp': 'Scrivi', 'asporto.cta.map': 'Mappa',
+    'visit.eyebrow': 'Dove siamo', 'visit.title': 'Vieni a trovarci',
+    'visit.address': 'Indirizzo', 'visit.contact': 'Contatti', 'visit.hours': 'Orari',
+    'visit.openMaps': 'Apri in Google Maps', 'visit.mapAlt': 'Mappa del centro di Strigno con Via Marconi evidenziata e la posizione di Al Torchio',
+    'visit.closed': 'Chiuso', 'visit.today': 'oggi',
+    'status.open': 'Aperto ora', 'status.closes': 'chiude alle {t}',
+    'status.closed': 'Chiuso', 'status.opensToday': 'apre alle {t}', 'status.opensTomorrow': 'apre domani alle {t}', 'status.opensOn': 'apre {day} alle {t}',
+    'foot.menu': 'Menu', 'foot.follow': 'Seguici', 'foot.lang': 'Lingua',
+    'foot.privacy': 'Privacy', 'foot.cookie': 'Cookie', 'foot.credits': 'Crediti', 'foot.vat': 'P.IVA', 'foot.bye': 'Buon appetito.',
+    'pill.call': 'Chiama',
+    'tbc': 'DA CONFERMARE',
+    'ph.prefix': 'Foto da scattare',
+    'days': ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'],
+    'daysShort': ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'],
+    'whatsapp.text': 'Buongiorno! Vorrei prenotare un tavolo per [persone] persone, [giorno] alle [ora]. Nome: ',
+    '404.title': 'Questa pagina non c’è', '404.text': 'Forse è finita nel forno. Torna alla home e riprova.', '404.back': 'Torna alla home',
+  },
+  en: {
+    'meta.title': 'Al Torchio · Pizzeria and restaurant in Strigno, Valsugana',
+    'meta.description': 'Pizzeria and restaurant at Via G. Marconi 11, Strigno (Castel Ivano), in the Valsugana valley, Trentino. Pizza in the evening, pasta, fritto misto and tagliata. Takeaway and bookings.',
+    'skip': 'Skip to content',
+    'nav.pizze': 'Pizza', 'nav.cucina': 'Kitchen', 'nav.locale': 'The place', 'nav.asporto': 'Takeaway', 'nav.dove': 'Find us',
+    'nav.call': 'Call', 'nav.book': 'Book', 'nav.menu': 'Menu', 'nav.close': 'Close', 'nav.home': 'Al Torchio, back to top',
+    'nav.lang': 'Language', 'nav.main': 'Main navigation',
+    'hero.tag': 'Pizzeria and restaurant<br>in Strigno',
+    'hero.statement': 'Crisp pizzas, pasta and fritto misto in a small, welcoming room, a short walk from the centre of Strigno.',
+    'hero.link': 'The pizzas',
+    'hero.scroll': 'Scroll', 'hero.scrollLabel': 'Scroll down',
+    'rules.eyebrow': 'House rules', 'rules.title': 'Make yourself at home',
+    'rules.1.title': 'Book if you can.', 'rules.1.text': 'The room is small and fills up fast in the evening. One phone call and the table is yours.',
+    'rules.2.title': 'Hands are allowed.', 'rules.2.text': 'There are knives and forks. But pizza by the slice is eaten like this, and nobody minds.',
+    'rules.3.title': 'Hiking boots welcome.', 'rules.3.text': 'Coming down from the Lagorai or off the cycle path? Come in as you are: a bit of trail dust never hurt anyone.',
+    'rules.2.video': 'Hands kneading dough on a floured board (stock video)',
+    'rules.3.alt': 'Hiking boots on a forest path (stock photo)',
+    'quote.parts': ['“We want people to feel at home here: dough that rests as long as it needs ', ', pizza that reaches the table crisp ', ' and nobody leaving without a ‘see you next time’ ', '.”'],
+    'quote.by': 'The owner, Al Torchio',
+    'strip.label': 'Flour, tomatoes, basil, olive oil: the ingredients',
+    'menu.eyebrow': 'From the oven', 'menu.title': 'Our pizzas', 'menu.filter': 'Filter pizzas',
+    'menu.all': 'All', 'menu.gf': 'Gluten-free',
+    'menu.col.name': 'Pizza', 'menu.col.ingredients': 'Ingredients', 'menu.col.price': 'Price',
+    'menu.gfBadge': 'GF', 'menu.gfBadgeLabel': 'available gluten-free',
+    'menu.count': '{n} pizzas', 'menu.count1': '1 pizza',
+    'menu.pdf': 'Download the menu (PDF)',
+    'kitchen.eyebrow': 'From the kitchen', 'kitchen.title': 'Not just pizza',
+    'place.eyebrow': 'The place', 'place.title': 'On Via Marconi,<br>near the village centre',
+    'place.caption': 'Inside, a small, welcoming room. Outside, a few tables along the street.',
+    'asporto.eyebrow': 'Takeaway', 'asporto.title': 'To take away',
+    'asporto.cta.call': 'Call', 'asporto.cta.whatsapp': 'Message', 'asporto.cta.map': 'Map',
+    'visit.eyebrow': 'Find us', 'visit.title': 'Come and see us',
+    'visit.address': 'Address', 'visit.contact': 'Contact', 'visit.hours': 'Opening hours',
+    'visit.openMaps': 'Open in Google Maps', 'visit.mapAlt': 'Map of central Strigno with Via Marconi highlighted and the location of Al Torchio',
+    'visit.closed': 'Closed', 'visit.today': 'today',
+    'status.open': 'Open now', 'status.closes': 'closes at {t}',
+    'status.closed': 'Closed', 'status.opensToday': 'opens at {t}', 'status.opensTomorrow': 'opens tomorrow at {t}', 'status.opensOn': 'opens {day} at {t}',
+    'foot.menu': 'Menu', 'foot.follow': 'Follow', 'foot.lang': 'Language',
+    'foot.privacy': 'Privacy', 'foot.cookie': 'Cookies', 'foot.credits': 'Credits', 'foot.vat': 'VAT no.', 'foot.bye': 'Buon appetito.',
+    'pill.call': 'Call',
+    'tbc': 'DA CONFERMARE',
+    'ph.prefix': 'Photo to shoot',
+    'days': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    'daysShort': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    'whatsapp.text': 'Hello! I’d like to book a table for [people] people on [day] at [time]. Name: ',
+    '404.title': 'This page isn’t here', '404.text': 'Maybe it went into the oven. Head back to the home page.', '404.back': 'Back to the home page',
+  },
+  de: {
+    'meta.title': 'Al Torchio · Pizzeria und Restaurant in Strigno, Valsugana',
+    'meta.description': 'Pizzeria und Restaurant in der Via G. Marconi 11 in Strigno (Castel Ivano), Valsugana, Trentino. Abends Pizza, dazu Pasta, Fritto misto und Tagliata. Zum Mitnehmen und mit Reservierung.',
+    'skip': 'Zum Inhalt springen',
+    'nav.pizze': 'Pizza', 'nav.cucina': 'Küche', 'nav.locale': 'Das Lokal', 'nav.asporto': 'Zum Mitnehmen', 'nav.dove': 'Anfahrt',
+    'nav.call': 'Anrufen', 'nav.book': 'Reservieren', 'nav.menu': 'Menü', 'nav.close': 'Schließen', 'nav.home': 'Al Torchio, nach oben',
+    'nav.lang': 'Sprache', 'nav.main': 'Hauptnavigation',
+    'hero.tag': 'Pizzeria und Restaurant<br>in Strigno',
+    'hero.statement': 'Knusprige Pizza, Pasta und Fritto misto in einer kleinen, gemütlichen Stube, nur ein paar Schritte vom Ortskern von Strigno.',
+    'hero.link': 'Zu den Pizzen',
+    'hero.scroll': 'Scrollen', 'hero.scrollLabel': 'Nach unten scrollen',
+    'rules.eyebrow': 'Hausregeln', 'rules.title': 'Wie zu Hause',
+    'rules.1.title': 'Lieber reservieren.', 'rules.1.text': 'Die Stube ist klein und abends schnell voll. Ein Anruf, und der Tisch gehört euch.',
+    'rules.2.title': 'Hände erlaubt.', 'rules.2.text': 'Messer und Gabel gibt’s. Aber Pizza in Stücken isst man so, und niemand schaut schief.',
+    'rules.3.title': 'Wanderschuhe willkommen.', 'rules.3.text': 'Vom Lagorai herunter oder vom Radweg? Kommt rein, wie ihr seid: ein bisschen Staub vom Weg hat noch niemandem geschadet.',
+    'rules.2.video': 'Hände kneten Teig auf einem bemehlten Brett (Archivvideo)',
+    'rules.3.alt': 'Wanderschuhe auf einem Waldweg (Archivfoto)',
+    'quote.parts': ['„Hier soll man sich wie zu Hause fühlen: ein Teig, der in Ruhe gehen darf ', ', eine Pizza, die knusprig an den Tisch kommt ', ' und niemand, der ohne ‚bis zum nächsten Mal‘ geht ', '.“'],
+    'quote.by': 'Der Inhaber, Al Torchio',
+    'strip.label': 'Mehl, Tomaten, Basilikum, Olivenöl: die Zutaten',
+    'menu.eyebrow': 'Aus dem Ofen', 'menu.title': 'Unsere Pizzen', 'menu.filter': 'Pizzen filtern',
+    'menu.all': 'Alle', 'menu.gf': 'Glutenfrei',
+    'menu.col.name': 'Pizza', 'menu.col.ingredients': 'Zutaten', 'menu.col.price': 'Preis',
+    'menu.gfBadge': 'GF', 'menu.gfBadgeLabel': 'auch glutenfrei erhältlich',
+    'menu.count': '{n} Pizzen', 'menu.count1': '1 Pizza',
+    'menu.pdf': 'Speisekarte herunterladen (PDF)',
+    'kitchen.eyebrow': 'Aus der Küche', 'kitchen.title': 'Nicht nur Pizza',
+    'place.eyebrow': 'Das Lokal', 'place.title': 'In der Via Marconi,<br>nah am Ortskern',
+    'place.caption': 'Drinnen eine kleine, gemütliche Stube. Draußen ein paar Tische an der Straße.',
+    'asporto.eyebrow': 'Zum Mitnehmen', 'asporto.title': 'Für unterwegs',
+    'asporto.cta.call': 'Anrufen', 'asporto.cta.whatsapp': 'Schreiben', 'asporto.cta.map': 'Karte',
+    'visit.eyebrow': 'Anfahrt', 'visit.title': 'Kommt vorbei',
+    'visit.address': 'Adresse', 'visit.contact': 'Kontakt', 'visit.hours': 'Öffnungszeiten',
+    'visit.openMaps': 'In Google Maps öffnen', 'visit.mapAlt': 'Karte des Ortskerns von Strigno mit hervorgehobener Via Marconi und dem Standort von Al Torchio',
+    'visit.closed': 'Ruhetag', 'visit.today': 'heute',
+    'status.open': 'Jetzt geöffnet', 'status.closes': 'bis {t} Uhr',
+    'status.closed': 'Geschlossen', 'status.opensToday': 'öffnet um {t} Uhr', 'status.opensTomorrow': 'öffnet morgen um {t} Uhr', 'status.opensOn': 'öffnet {day} um {t} Uhr',
+    'foot.menu': 'Menü', 'foot.follow': 'Folgen', 'foot.lang': 'Sprache',
+    'foot.privacy': 'Datenschutz', 'foot.cookie': 'Cookies', 'foot.credits': 'Credits', 'foot.vat': 'MwSt.-Nr.', 'foot.bye': 'Buon appetito.',
+    'pill.call': 'Anrufen',
+    'tbc': 'DA CONFERMARE',
+    'ph.prefix': 'Foto folgt',
+    'days': ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'],
+    'daysShort': ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'],
+    'whatsapp.text': 'Hallo! Ich möchte einen Tisch für [Personen] Personen am [Tag] um [Uhrzeit] reservieren. Name: ',
+    '404.title': 'Diese Seite gibt es nicht', '404.text': 'Vielleicht ist sie im Ofen gelandet. Zurück zur Startseite.', '404.back': 'Zur Startseite',
+  },
+} as const;
+
+export type UIKey = keyof (typeof ui)['it'];
+
+export function t(lang: Lang, key: UIKey): any {
+  return (ui[lang] as Record<string, unknown>)[key] ?? (ui.it as Record<string, unknown>)[key];
+}
+
+export function fill(s: string, vars: Record<string, string | number>) {
+  return s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
+}
+
+export function localized<T>(v: Record<string, T> | T, lang: Lang): T {
+  if (v && typeof v === 'object' && !Array.isArray(v) && 'it' in (v as object)) return (v as Record<string, T>)[lang] ?? (v as Record<string, T>).it;
+  return v as T;
+}

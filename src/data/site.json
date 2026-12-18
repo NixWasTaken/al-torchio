@@ -1,0 +1,58 @@
+{
+  "name": "Ristorante Pizzeria Al Torchio",
+  "shortName": "Al Torchio",
+  "address": {
+    "street": "Via Guglielmo Marconi 11",
+    "streetShort": "Via G. Marconi 11",
+    "postalCode": "38059",
+    "locality": "Strigno",
+    "municipality": "Castel Ivano",
+    "province": "TN",
+    "country": "IT"
+  },
+  "geo": { "lat": 46.0667484, "lng": 11.5219745, "elevation": 487 },
+  "mapsUrl": "https://maps.google.com/?cid=8542839908403016119",
+  "phone": {
+    "display": "0461 523034",
+    "e164": "+390461523034",
+    "confirmed": false,
+    "note": "Numero sul profilo Google e su Instagram. Le guide riportano ancora 0461 762866."
+  },
+  "whatsapp": {
+    "e164": "",
+    "confirmed": false,
+    "note": "Numero WhatsApp per le prenotazioni: da ricevere. Finché è vuoto, 'Prenota' chiama il telefono."
+  },
+  "instagram": { "handle": "al.torchio", "url": "https://www.instagram.com/al.torchio/" },
+  "company": {
+    "legalName": "",
+    "vat": "",
+    "registeredOffice": "",
+    "email": "",
+    "confirmed": false,
+    "note": "Ragione sociale, P.IVA, sede legale ed e-mail per la privacy: da ricevere."
+  },
+  "owner": { "name": "", "confirmed": false },
+  "quote": { "confirmed": false },
+  "stats": [
+    {
+      "value": null,
+      "suffix": "",
+      "confirmed": false,
+      "label": { "it": "Anno di apertura", "en": "Year we opened", "de": "Eröffnungsjahr" }
+    },
+    {
+      "value": null,
+      "suffix": "h",
+      "confirmed": false,
+      "label": { "it": "Di lievitazione<br>per ogni impasto", "en": "Of rising time<br>for every dough", "de": "Teigruhe<br>für jeden Teig" }
+    },
+    {
+      "value": 6,
+      "suffix": "",
+      "confirmed": true,
+      "label": { "it": "Sere a settimana.<br>Il lunedì riposiamo.", "en": "Evenings a week.<br>Mondays we rest.", "de": "Abende pro Woche.<br>Montag ist Ruhetag." }
+    }
+  ],
+  "woodFiredOven": { "value": null, "confirmed": false, "note": "Una recensione del 2022 parla di forno a legna a vista. Da confermare con la gestione attuale." }
+}

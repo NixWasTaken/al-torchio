@@ -1,0 +1,26 @@
+{
+  "name": "al-torchio",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "astro": "^7.5.2",
+    "pdfkit": "^0.21.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "lighthouse": "^13.9.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

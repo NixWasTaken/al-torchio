@@ -1,0 +1,30 @@
+---
+import { t, type Lang } from '../i18n/ui';
+import site from '../data/site.json';
+import Photo from './Photo.astro';
+import Tbc from './Tbc.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const parts = t(lang, 'quote.parts') as readonly string[];
+const pillSizes = '(max-width: 860px) 90px, 260px';
+---
+<section class="section intro theme-dark risen" id="citazione">
+  <svg class="curve-top" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 Q500 -100 1000 100 Z" /></svg>
+  <p class="eyebrow intro-eyebrow">[ {site.address.streetShort} · {site.address.locality} ]</p>
+  <div>
+    <blockquote class="quote">
+      <p class="lead">
+        {parts[0]}<span class="pill"><Photo name="dough-balls" alt="" sizes={pillSizes} widths={[180, 360, 520]} /></span>{parts[1]}<span class="pill"><Photo name="hands-shaping" alt="" sizes={pillSizes} widths={[180, 360, 520]} position="50% 70%" /></span>{parts[2]}<span class="nowrap"><span class="pill"><Photo name="tomatoes" alt="" sizes={pillSizes} widths={[180, 360, 520]} position="50% 40%" /></span>{parts[3]}</span>
+      </p>
+      <footer class="eyebrow quote-by">{t(lang, 'quote.by')}<Tbc lang={lang} show={!site.quote.confirmed} /></footer>
+    </blockquote>
+    <div class="meta">
+      {site.stats.map((s) => (
+        <div>
+          <p class="stat">{s.value === null ? <span aria-label="—">—</span> : <><span data-count={s.value}>{s.value}</span>{s.suffix}</>}</p>
+          <p class="stat-label"><span set:html={s.label[lang]} />{!s.confirmed && <><br /><Tbc lang={lang} /></>}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

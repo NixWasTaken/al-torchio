@@ -1,0 +1,38 @@
+---
+import { getImage } from 'astro:assets';
+import { t, type Lang } from '../i18n/ui';
+import { image } from '../lib/images';
+import Photo from './Photo.astro';
+import Ph from './Ph.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const poster = await getImage({ src: image('hands-poster'), format: 'webp', width: 720, quality: 70 });
+const sizes = '(max-width: 860px) calc(100vw - 32px), 31vw';
+---
+<section class="section risen" id="regole">
+  <svg class="curve-top" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 Q500 -100 1000 100 Z" /></svg>
+  <div class="sec-head">
+    <p class="eyebrow">{t(lang, 'rules.eyebrow')}</p>
+    <h2>{t(lang, 'rules.title')}</h2>
+  </div>
+  <div class="rules">
+    <article class="rule">
+      <div class="rule-img"><Ph lang={lang} label="La sala la sera, tavoli apparecchiati" /></div>
+      <h3>{t(lang, 'rules.1.title')}</h3>
+      <p>{t(lang, 'rules.1.text')}</p>
+    </article>
+    <article class="rule">
+      <div class="rule-img">
+        <video class="lazy-video" muted loop playsinline preload="none" poster={poster.src} aria-label={t(lang, 'rules.2.video')}
+          data-webm="/video/hands-720.webm" data-mp4="/video/hands-720.mp4"></video>
+      </div>
+      <h3>{t(lang, 'rules.2.title')}</h3>
+      <p>{t(lang, 'rules.2.text')}</p>
+    </article>
+    <article class="rule">
+      <div class="rule-img"><Photo name="boots" alt={t(lang, 'rules.3.alt')} sizes={sizes} widths={[360, 540, 720, 960]} position="50% 60%" /></div>
+      <h3>{t(lang, 'rules.3.title')}</h3>
+      <p>{t(lang, 'rules.3.text')}</p>
+    </article>
+  </div>
+</section>
