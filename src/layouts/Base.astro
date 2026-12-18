@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { HTML_LANG, LANGS, LOCALE, PAGES, t, type Lang, type PageKey } from '../i18n/ui';
+import siteData from '../data/site.json';
 
 interface Props {
   lang: Lang;
@@ -16,6 +17,8 @@ const site = Astro.site ?? new URL('https://altorchio-strigno.netlify.app');
 const href = (l: Lang) => new URL(PAGES[page][l], site).href;
 const canonical = href(lang);
 const ogImage = new URL(`/og/og-${lang}.jpg`, site).href;
+// until launch the site is public but kept out of search engines (site.json → indexing)
+const blockIndex = noindex || !siteData.indexing;
 ---
 <!doctype html>
 <html lang={HTML_LANG[lang]} class={intro ? 'intro-page' : 'no-intro'}>
@@ -24,7 +27,7 @@ const ogImage = new URL(`/og/og-${lang}.jpg`, site).href;
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  {noindex && <meta name="robots" content="noindex" />}
+  {blockIndex && <meta name="robots" content="noindex, nofollow" />}
   <link rel="canonical" href={canonical} />
   {LANGS.map((l) => <link rel="alternate" hreflang={HTML_LANG[l]} href={href(l)} />)}
   <link rel="alternate" hreflang="x-default" href={href('it')} />

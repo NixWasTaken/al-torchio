@@ -1,10 +1,23 @@
 ---
-// Placeholder for a photo that must be real (the room, the terrace, the dishes). Clearly marked
-// so it can never pass for the real thing. Every one is listed by data-placeholder.
+// A photo slot that must eventually show the real place (the room, the terrace, the dishes).
+// With `img`, it shows a stand-in stock photo carrying a visible "foto provvisoria" tag, so it can
+// never pass for the real thing; without it, a hatched placeholder. Every slot is listed by
+// data-placeholder, and assets/CREDITS.md says what replaces what.
 import { t, type Lang } from '../i18n/ui';
-interface Props { lang: Lang; label: string; tiny?: boolean; class?: string; style?: string }
-const { lang, label, tiny = false, class: cls = '', style } = Astro.props;
+import Photo from './Photo.astro';
+interface Props {
+  lang: Lang; label: string; img?: string; sizes?: string; widths?: number[]; position?: string;
+  tiny?: boolean; class?: string; style?: string;
+}
+const { lang, label, img, sizes = '(max-width: 860px) 100vw, 40vw', widths = [360, 540, 720, 960, 1280], position, tiny = false, class: cls = '', style } = Astro.props;
 ---
-<div class={`ph ${tiny ? 'ph-tiny' : ''} ${cls}`} role="img" aria-label={`${t(lang, 'ph.prefix')}: ${label}`} data-placeholder={label} style={style}>
-  <span class="ph-label"><b>[{t(lang, 'tbc')}]</b> {t(lang, 'ph.prefix')} · {label}</span>
-</div>
+{img ? (
+  <div class={`ph ph-img ${cls}`} data-placeholder={label} data-standin={img} style={style}>
+    <Photo name={img} alt={`${t(lang, 'ph.standin')}: ${label}`} sizes={sizes} widths={widths} position={position} />
+    {!tiny && <span class="ph-tag" aria-hidden="true">{t(lang, 'ph.standinTag')}</span>}
+  </div>
+) : (
+  <div class={`ph ${tiny ? 'ph-tiny' : ''} ${cls}`} role="img" aria-label={`${t(lang, 'ph.prefix')}: ${label}`} data-placeholder={label} style={style}>
+    <span class="ph-label"><b>[{t(lang, 'tbc')}]</b> {t(lang, 'ph.prefix')} · {label}</span>
+  </div>
+)}

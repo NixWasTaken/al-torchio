@@ -104,6 +104,14 @@ section[id], footer[id] { scroll-margin-top: calc(var(--topbar-h) - 1px); }
 }
 .ph-label b { font-weight: 500; color: var(--tbc); }
 .ph.ph-tiny .ph-label { display: none; }
+/* stand-in stock photo in a slot that must become a real one: always visibly tagged */
+.ph.ph-img { background-image: none; }
+.ph-img picture, .ph-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ph-tag {
+  position: absolute; left: 10px; top: 10px; z-index: 2; pointer-events: none;
+  font: 500 9.5px/1 var(--sans); letter-spacing: .07em; text-transform: uppercase;
+  color: #fff; background: rgba(28, 23, 20, .72); padding: 5px 8px 4px; border-radius: 999px;
+}
 
 /* ---------- Section scaffolding ---------- */
 .section { position: relative; padding: var(--section-pad) var(--gutter); }
@@ -322,10 +330,6 @@ body.loading .call-pill { opacity: 0; }
 .list-foot a:hover { opacity: .6; }
 .menu-note { margin-top: 18px; color: var(--muted); max-width: 70ch; }
 
-/* cursor trail of ingredient photos over the list (desktop, fine pointer only) */
-.trail { position: absolute; inset: 0; pointer-events: none; z-index: 4; overflow: hidden; }
-.trail-card { position: absolute; top: 0; left: 0; width: 15rem; height: 20rem; overflow: hidden; border-radius: .2rem; opacity: 0; will-change: transform, opacity; }
-.trail-card img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Kitchen ---------- */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); align-items: start; }

@@ -168,6 +168,8 @@ collections:
         file: src/data/site.json
         format: json
         fields:
+          - { name: indexing, label: "Visibile su Google e motori di ricerca (attivare al lancio)", widget: boolean, default: false }
+          - { name: indexingNote, label: Nota, widget: hidden }
           - { name: name, label: Nome completo, widget: string }
           - { name: shortName, label: Nome breve, widget: string }
           - name: address

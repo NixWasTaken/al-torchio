@@ -58,11 +58,31 @@ photos (they would misrepresent the Lagorai, which is a different range).
 | `public/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `public/og/og-*.jpg` | Icons and share cards, made by `tools/make-icons.mjs` from the fonts and hero poster | this project | — |
 | Loader press drawing (`src/components/Loader.astro`) | Line drawing of a screw press | drawn for this site | — |
 
-## E. Placeholders waiting for real photos (16)
+## E. Stand-ins in the 16 slots that must become real photos
 
-| Where | Slot |
-|---|---|
-| House rules | La sala la sera, tavoli apparecchiati |
-| Strip (2 of 7) | Pizza Margherita · La pizza della casa |
-| La cucina (scroll stack) | Tortelli del giorno · Spaghetti alla pescatora · Fritto misto · Tagliata all’aceto balsamico · Tiramisù |
-| Il locale (8) | La sala la sera · I tavoli all’aperto · Il forno · L’ingresso su Via Marconi · Il pizzaiolo al lavoro · Una tavolata · Il bancone · Via Marconi, la sera |
+Added 18 Dec 2026 at the owner's request ("don't leave things blank"). Each one is a
+Pexels stock photo shown with a visible **"Foto provvisoria"** tag, and its alt
+text says it's a temporary stock photo, not the restaurant. Replace each one with
+Al Torchio's own photo (see README → "Replacing a placeholder"). The "Il forno" slot
+became "Il banco della pizza": no oven is shown until the wood-fired oven is confirmed.
+The first pick for "Una tavolata" (6605273) was dropped because its file metadata says
+"All rights reserved".
+
+| File in repo | Slot | Source URL | Author | Status |
+|---|---|---|---|---|
+| `src/assets/img/provv-sala-tovaglie.jpg` | Regola "Prenota, se puoi" | https://www.pexels.com/photo/cozy-restaurant-interior-with-warm-rustic-lighting-34787904/ | (da verificare) | in use (stand-in) |
+| `src/assets/img/provv-pizza-margherita.jpg` | Strip: Margherita | https://www.pexels.com/photo/pizza-on-a-wooden-table-16890470/ | Rene Strgar (EXIF) | in use (stand-in) |
+| `src/assets/img/provv-pizza-crudo-rucola.jpg` | Strip: la pizza della casa | https://www.pexels.com/photo/delicious-italian-pizza-with-prosciutto-and-arugula-29807155/ | Valeria Boltneva | in use (stand-in) |
+| `src/assets/img/provv-tortelli.jpg` | Cucina: tortelli del giorno | https://www.pexels.com/photo/ravioli-served-in-sauce-with-cream-18674110/ | (da verificare) | in use (stand-in) |
+| `src/assets/img/provv-pescatora.jpg` | Cucina: spaghetti alla pescatora | https://www.pexels.com/photo/close-up-shot-of-a-seafood-pasta-13322666/ | (da verificare) | in use (stand-in) |
+| `src/assets/img/provv-fritto.jpg` | Cucina: fritto misto | https://www.pexels.com/photo/tasty-fried-calamari-on-plate-27565825/ | (da verificare) | in use (stand-in) |
+| `src/assets/img/provv-tagliata.jpg` | Cucina: tagliata | https://www.pexels.com/photo/delicious-grilled-steak-with-fresh-salad-34170688/ | (da verificare) | in use (stand-in) |
+| `src/assets/img/provv-tiramisu.jpg` | Cucina: tiramisù | https://www.pexels.com/photo/a-piece-of-tiramisu-on-a-plate-27305272/ | Valeria Boltneva | in use (stand-in) |
+| `src/assets/img/provv-sala-sera.jpg` | Il locale: la sala la sera | https://www.pexels.com/photo/elegant-restaurant-table-setting-with-warm-lighting-32738698/ | (da verificare) | in use (stand-in) |
+| `src/assets/img/provv-tavoli-aperto.jpg` | Il locale: tavoli all’aperto | https://www.pexels.com/photo/tables-on-restaurant-terrace-18823960/ | (da verificare) | in use (stand-in) |
+| `src/assets/img/provv-banco-pizza.jpg` | Il locale: il banco della pizza | https://www.pexels.com/photo/a-person-sprinkling-flour-on-the-pizza-dough-6937410/ | (da verificare) | in use (stand-in) |
+| `src/assets/img/provv-ingresso.jpg` | Il locale: l’ingresso | https://www.pexels.com/photo/cozy-evening-dining-in-italian-restaurant-35133248/ | Çağla Sara Çalışal (EXIF) | in use (stand-in) |
+| `src/assets/img/provv-pizzaiolo.jpg` | Il locale: il pizzaiolo | https://www.pexels.com/photo/chef-preparing-dough-for-pizza-20483146/ | Cansu Hangul (EXIF) | in use (stand-in) |
+| `src/assets/img/provv-tavolata.jpg` | Il locale: una tavolata | https://www.pexels.com/photo/people-sharing-a-pizza-9543813/ | Mikhail Nilov | in use (stand-in) |
+| `src/assets/img/provv-bancone.jpg` | Il locale: il bancone | https://www.pexels.com/photo/bottles-and-containers-on-the-bar-14076428/ | Necip Duman (EXIF) | in use (stand-in) |
+| `src/assets/img/provv-via-sera.jpg` | Il locale: Via Marconi la sera | https://www.pexels.com/photo/charming-snowy-village-street-in-winter-night-35636923/ | (da verificare) | in use (stand-in) |

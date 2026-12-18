@@ -1,22 +1,14 @@
 ---
-import { getImage } from 'astro:assets';
 import { fill, t, type Lang } from '../i18n/ui';
 import menu from '../data/menu.json';
-import { image } from '../lib/images';
 import { price } from '../lib/contact';
 import Tbc from './Tbc.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-// The cursor trail uses ingredient photos only (never a stock pizza that could pass as theirs).
-const trail = await Promise.all(['tomatoes', 'basil', 'flour-dark', 'olive-oil', 'dough-balls', 'hands-shaping', 'flour-dust']
-  .map((n) => getImage({ src: image(n), format: 'webp', width: 480, quality: 66 })));
 const tabs = [{ f: 'all', label: t(lang, 'menu.all') }, ...menu.categories.map((c) => ({ f: c.id, label: c.label[lang] })), { f: 'gf', label: t(lang, 'menu.gf') }];
 const count = (n: number) => (n === 1 ? t(lang, 'menu.count1') : fill(t(lang, 'menu.count'), { n }));
 ---
 <section class="section menu-sec" id="pizze" data-count-one={t(lang, 'menu.count1')} data-count-many={t(lang, 'menu.count')}>
-  <div class="trail" aria-hidden="true">
-    {trail.map((im) => <div class="trail-card"><img data-src={im.src} alt="" width="240" height="320" /></div>)}
-  </div>
   <div class="sec-head">
     <p class="eyebrow">{t(lang, 'menu.eyebrow')}</p>
     <h2>{t(lang, 'menu.title')}</h2>

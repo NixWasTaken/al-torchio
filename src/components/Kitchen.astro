@@ -7,12 +7,16 @@ import Ph from './Ph.astro';
 import Tbc from './Tbc.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const shots = ['Tortelli del giorno', 'Spaghetti alla pescatora', 'Fritto misto', 'Tagliata all’aceto balsamico', 'Tiramisù'];
+// stand-in photos (tagged "foto provvisoria") until the real dishes are photographed
+const shots = [
+  ['Tortelli del giorno', 'provv-tortelli'], ['Spaghetti alla pescatora', 'provv-pescatora'], ['Fritto misto', 'provv-fritto'],
+  ['Tagliata all’aceto balsamico', 'provv-tagliata'], ['Tiramisù', 'provv-tiramisu'],
+];
 ---
 <section class="section" id="cucina">
   <div class="split">
     <div class="scroll-stack">
-      {shots.map((label, i) => <figure class="ss-card" style={`--i:${i}`}><Ph lang={lang} label={label} /></figure>)}
+      {shots.map(([label, img], i) => <figure class="ss-card" style={`--i:${i}`}><Ph lang={lang} label={label} img={img} sizes="(max-width: 860px) calc(100vw - 32px), 40vw" /></figure>)}
     </div>
     <div class="copy">
       <div>
