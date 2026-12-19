@@ -76,12 +76,12 @@ const pieces = brand.mark.length + brand.tagline.length;
     </h1>
 
     <div class="hero-foot">
-      <p class="hero-address">{a.streetShort} · {a.locality}</p>
+      <span></span>
       <a class="scroll-cue" href="#regole" aria-label={t(lang, 'hero.scrollLabel')}>
         <span>{t(lang, 'hero.scroll')}</span>
         <svg viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1v15M1.5 10.5 7 16l5.5-5.5" /></svg>
       </a>
-      <span></span>
+      <p class="hero-address">{a.streetShort} · {a.locality}</p>
     </div>
   </header>
 </div>
