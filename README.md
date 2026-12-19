@@ -48,7 +48,8 @@ and reused by `Logo.astro`; it scales and takes the text colour.
 
 | Token | Hex | Use |
 |---|---|---|
-| `--oliva` | `#998d66` | the menu's olive: takeaway band, intro, share cards |
+| `--oliva` | `#998d66` | the menu's olive: intro, share cards, icons |
+| `--polenta` | `#efd57c` | the takeaway band's yellow (kept from the first design), dark olive text |
 | `--scuro` | `#322e20` | deep olive for dark bands, the footer and the bars |
 | `--oliva-chiara` | `#cdbf8c` | highlights on dark (map street and pin, text selection) |
 | `--farina` | `#f6efdc` | cream text on dark |

@@ -151,6 +151,20 @@ const PAGES = ['/', '/en/', '/de/', '/privacy/', '/cookie/', '/crediti/', '/en/p
       const o = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, vw: innerWidth, vh: innerHeight }));
       ok(`no horizontal overflow at 390px on ${pth}`, o.sw <= 390 && o.vw === 390 && o.vh === 844, JSON.stringify(o));
     }
+    // the smallest phones still in use (320 px wide), and the call pill sits bottom right
+    const c320 = await browser.newContext({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true });
+    const small = await c320.newPage();
+    for (const pth of ['/', '/en/', '/de/', '/privacy/']) {
+      await small.goto(BASE + pth, { waitUntil: 'load' }); await small.waitForTimeout(400);
+      const o = await small.evaluate(() => ({ sw: document.documentElement.scrollWidth, vw: innerWidth }));
+      ok(`no horizontal overflow at 320px on ${pth}`, o.sw <= 320 && o.vw === 320, JSON.stringify(o));
+    }
+    await c320.close();
+    {
+      await page.goto(BASE + '/', { waitUntil: 'load' });
+      const h = await page.evaluate(() => { const b = document.querySelector('.call-pill').getBoundingClientRect(); return { l: Math.round(b.left), r: Math.round(innerWidth - b.right), b: Math.round(innerHeight - b.bottom) }; });
+      ok('call pill sits bottom right', h.r <= 32 && h.b <= 40 && h.l > 100, JSON.stringify(h));
+    }
     await page.goto(BASE + '/', { waitUntil: 'load' });
     await page.waitForSelector('.loader', { state: 'detached', timeout: 6000 }).catch(() => {});
     await page.tap('.nav .menu-btn');

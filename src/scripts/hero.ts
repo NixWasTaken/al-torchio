@@ -2,7 +2,10 @@ import { clamp, onScroll, phone, reduced } from './util';
 
 // Hero: the restaurant's handwritten logo spans the margins (sized in CSS, so nothing shifts).
 // On scroll the hero stays pinned for one screen while each stroke of the logo, then each letter
-// of "good food | good mood", lets go and drops out of frame; the video and the logo go soft.
+// of "good food | good mood", lets go and drops out of frame. The logo stays sharp: no filters on
+// it, and the pieces move by plain SVG transform attributes (no CSS transform-box or compositing
+// hints on SVG parts, which some phone browsers draw with stray lines). Behind it the video goes
+// soft on large screens and only darkens on phones.
 export function initHero() {
   const pin = document.querySelector<HTMLElement>('.hero-pin');
   const hero = document.querySelector<HTMLElement>('.hero');
@@ -15,14 +18,15 @@ export function initHero() {
   const rnd = (i: number) => { const x = Math.sin(i * 78.233 + 4.1) * 43758.5453; return x - Math.floor(x); };
   const fall = pieces.map((_, i) => ({ delay: rnd(i) * 0.42, tip: (rnd(i + 17) - 0.5) * 30 }));
   let drop: number[] = [];
+  let centre: [number, number][] = [];
 
-  // how far each piece must fall to leave the hero, in the logo's own units
+  // how far each piece must fall to leave the hero, and the point it tips around, in logo units
   function measure() {
-    pieces.forEach((u) => { u.style.transform = ''; });
+    pieces.forEach((u) => u.removeAttribute('transform'));
     const floor = hero!.getBoundingClientRect().bottom;
-    const box = svg!.getBoundingClientRect();
-    const unit = svg!.viewBox.baseVal.width / (box.width || 1);
+    const unit = svg!.viewBox.baseVal.width / (svg!.getBoundingClientRect().width || 1);
     drop = pieces.map((u) => { const r = u.getBoundingClientRect(); return (floor - r.top + r.height * 0.3 + 24) * unit; });
+    centre = pieces.map((u) => { const b = u.getBBox(); return [b.x + b.width / 2, b.y + b.height / 2]; });
   }
 
   function update() {
@@ -30,20 +34,22 @@ export function initHero() {
     const p = clamp(-pin!.getBoundingClientRect().top / (innerHeight * 0.85));
     pieces.forEach((u, i) => {
       const k = clamp((p - fall[i].delay) / 0.55);
+      if (!k) { u.removeAttribute('transform'); return; }
       const g = k * k;                                         // slow to let go, quick to land
-      u.style.transform = k ? `translate(0px, ${(drop[i] * g).toFixed(1)}px) rotate(${(fall[i].tip * (1 - (1 - k) ** 2)).toFixed(2)}deg)` : '';
+      const [cx, cy] = centre[i];
+      u.setAttribute('transform', `translate(0 ${(drop[i] * g).toFixed(1)}) rotate(${(fall[i].tip * (1 - (1 - k) ** 2)).toFixed(2)} ${cx.toFixed(1)} ${cy.toFixed(1)})`);
     });
-    svg!.style.filter = p > 0.02 ? `blur(${(2.2 * p).toFixed(2)}px)` : '';
-    if (media) media.style.filter = p ? `blur(${((phone() ? 4 : 6) * p).toFixed(2)}px)` : '';
+    if (!media) return;
+    if (phone()) { media.style.filter = ''; media.style.opacity = p ? (1 - 0.45 * p).toFixed(3) : ''; }
+    else { media.style.opacity = ''; media.style.filter = p ? `blur(${(6 * p).toFixed(2)}px)` : ''; }
   }
 
   function setup() {
     const on = !reduced();
     document.documentElement.classList.toggle('pin-on', on);
     if (on) { measure(); update(); } else {
-      pieces.forEach((u) => { u.style.transform = ''; });
-      svg!.style.filter = '';
-      if (media) media.style.filter = '';
+      pieces.forEach((u) => u.removeAttribute('transform'));
+      if (media) { media.style.filter = ''; media.style.opacity = ''; }
     }
   }
   setup();
